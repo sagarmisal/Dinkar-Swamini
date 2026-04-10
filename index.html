@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swamini & Dinkar Tayade — Music. Platform. Purpose.</title>
+  <meta name="description" content="Swamini & Dinkar Tayade — 18 years of authentic music, world record holders, Swaradhya Studio founders. Book performances, collaborations & live shows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:         #080603;
+      --bg2:        #0f0c08;
+      --bg3:        #150f09;
+      --gold:       #c8a84b;
+      --gold-light: #e2c97e;
+      --gold-dim:   #7a6028;
+      --crimson:    #8b1a1a;
+      --crimson-l:  #b52a2a;
+      --text:       #e4d8c0;
+      --text-dim:   #9a8a6e;
+      --text-faint: #504030;
+      --border:     rgba(200,168,75,0.18);
+      --border-s:   rgba(200,168,75,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3, .cinzel { font-family: 'Cinzel', serif; letter-spacing: 0.06em; }
+    .devanagari { font-family: 'Tiro Devanagari Sanskrit', serif; }
+    .cormorant { font-family: 'Cormorant Garamond', serif; }
+
+    .gold { color: var(--gold); }
+    .crimson { color: var(--crimson-l); }
+    .dim { color: var(--text-dim); }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(8,6,3,0.97), transparent);
+      border-bottom: 1px solid var(--border-s);
+      transition: background 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(8,6,3,0.97);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-book {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--gold);
+      padding: 0.6rem 1.4rem;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .nav-book:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── HAMBURGER (mobile) ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 1px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8,6,3,0.98);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Radial glow */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(ellipse, rgba(200,168,75,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Tanpura string lines */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(200,168,75,0.03) 0px, transparent 1px, transparent 80px),
+        linear-gradient(to bottom, transparent 40%, rgba(8,6,3,0.6) 100%);
+      pointer-events: none;
+    }
+
+    .hero-record-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 0.45rem 1.4rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 2;
+      animation: fadeInDown 1s ease both;
+    }
+    .hero-record-badge::before,
+    .hero-record-badge::after {
+      content: '◆';
+      margin: 0 0.6rem;
+      font-size: 0.5rem;
+      vertical-align: middle;
+      color: var(--gold-dim);
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.2rem, 8vw, 7.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text);
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease 0.2s both;
+      text-shadow: 0 0 80px rgba(200,168,75,0.15);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    .hero-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: var(--gold-dim);
+      display: block;
+      margin: 0.2rem 0;
+    }
+
+    .hero-tagline-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      color: var(--text-dim);
+      margin-top: 1.8rem;
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    .hero-tagline-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      color: var(--text-faint);
+      margin-top: 0.6rem;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+
+    .hero-divider {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 2.5rem auto;
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 1s ease 0.6s both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease 0.7s both;
+    }
+
+    .btn-primary {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--gold);
+      padding: 1rem 2.8rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200,168,75,0.3);
+    }
+    .btn-secondary {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: transparent;
+      padding: 1rem 2.8rem;
+      text-decoration: none;
+      border: 1px solid var(--gold-dim);
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 2;
+      animation: fadeIn 2s ease 1.2s both;
+    }
+    .hero-scroll span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold-dim), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    /* ── CINEMATIC INTRO SECTION ── */
+    #cinematic {
+      padding: 8rem 2rem;
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+    #cinematic::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+    }
+    #cinematic::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+    }
+
+    .cinematic-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+
+    .cinematic-text-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.8vw, 1.95rem);
+      font-style: italic;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 3rem;
+    }
+    .cinematic-text-en strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .cinematic-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2.5rem 0;
+      color: var(--gold-dim);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+    }
+    .cinematic-divider::before,
+    .cinematic-divider::after {
+      content: ''; flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim));
+    }
+    .cinematic-divider::after {
+      background: linear-gradient(to left, transparent, var(--gold-dim));
+    }
+
+    .cinematic-text-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+      line-height: 2;
+      color: var(--text-dim);
+    }
+    .cinematic-text-mr strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── ABOUT SECTION ── */
+    #about {
+      padding: 8rem 2rem;
+      background: var(--bg);
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: 0.08em;
+    }
+    .section-heading-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--text-faint);
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .about-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .about-card {
+      position: relative;
+      padding: 3rem;
+      border: 1px solid var(--border-s);
+      background: var(--bg2);
+      transition: border-color 0.4s, transform 0.4s;
+    }
+    .about-card:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 2rem; right: 2rem;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .about-role {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 0.8rem;
+    }
+
+    .about-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .about-name-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1rem;
+      color: var(--gold-dim);
+      margin-bottom: 1.8rem;
+    }
+
+    .about-story {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--text-dim);
+      line-height: 1.85;
+      margin-bottom: 1.8rem;
+      padding-left: 1.2rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      border: 1px solid var(--border-s);
+      padding: 0.3rem 0.8rem;
+    }
+
+    /* ── TOGETHER BLOCK ── */
+    .together-block {
+      max-width: 860px;
+      margin: 5rem auto 0;
+      text-align: center;
+      padding: 3.5rem;
+      border: 1px solid var(--border-s);
+      position: relative;
+      background: var(--bg2);
+    }
+    .together-block::before {
+      content: '◆';
+      position: absolute;
+      top: -0.7rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg2);
+      padding: 0 1rem;
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+    .together-block p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--text-dim);
+      line-height: 1.8;
+    }
+    .together-block strong { color: var(--gold-light); font-style: normal; }
+
+    /* ── WORLD RECORD ── */
+    #record {
+      padding: 6rem 2rem;
+      background: var(--bg3);
+      position: relative;
+      overflow: hidden;
+    }
+    #record::before {
+      content: '४०१';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-family: 'Cinzel', serif;
+      font-size: 28vw;
+      font-weight: 900;
+      color: rgba(200,168,75,0.03);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .record-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .record-number {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(5rem, 15vw, 12rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      text-shadow: 0 0 120px rgba(200,168,75,0.4);
+      letter-spacing: -0.02em;
+    }
+
+    .record-unit {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .record-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+
+    .record-title-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1rem;
+      color: var(--text-dim);
+    }
+
+    /* ── SERVICES / WHAT WE DO ── */
+    #services {
+      padding: 8rem 2rem;
+      background: var(--bg2);
+    }
+
+    .services-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+
+    .service-card {
+      padding: 3rem 3.5rem;
+      border: 1px solid var(--border-s);
+      position: relative;
+      transition: background 0.4s;
+      cursor: default;
+    }
+    .service-card:hover { background: rgba(200,168,75,0.03); }
+
+    .service-number {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--gold-dim);
+      margin-bottom: 1.2rem;
+    }
+
+    .service-title-en {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.06em;
+    }
+
+    .service-title-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 0.85rem;
+      color: var(--gold-dim);
+      margin-bottom: 1.2rem;
+    }
+
+    .service-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .service-items li {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .service-items li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold-dim);
+    }
+
+    /* ── SWARADHYA ── */
+    #swaradhya {
+      padding: 8rem 2rem;
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .swaradhya-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .studio-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-shadow: 0 0 80px rgba(200,168,75,0.25);
+      margin-bottom: 0.5rem;
+    }
+
+    .studio-name-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.3rem;
+      color: var(--gold-dim);
+      margin-bottom: 3rem;
+    }
+
+    .studio-manifesto {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+      font-style: italic;
+      line-height: 1.9;
+      color: var(--text-dim);
+    }
+
+    .studio-manifesto em {
+      color: var(--gold-light);
+      font-style: normal;
+    }
+
+    /* ── IMPACT ── */
+    #impact {
+      padding: 8rem 2rem;
+      background: var(--bg3);
+    }
+
+    .impact-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-bottom: 5rem;
+      border: 1px solid var(--border-s);
+    }
+
+    .impact-stat {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border-s);
+    }
+    .impact-stat:last-child { border-right: none; }
+
+    .impact-num {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .impact-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: block;
+    }
+
+    .impact-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .impact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.5rem 2rem;
+      border: 1px solid var(--border-s);
+      background: var(--bg2);
+    }
+
+    .impact-icon {
+      color: var(--gold);
+      font-size: 1rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .impact-text {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* ── JOURNEY / TIMELINE ── */
+    #journey {
+      padding: 8rem 2rem;
+      background: var(--bg2);
+    }
+
+    .timeline {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold-dim) 10%, var(--gold-dim) 90%, transparent);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      align-items: start;
+      margin-bottom: 3.5rem;
+    }
+
+    .timeline-left { text-align: right; padding-right: 2rem; padding-top: 0.3rem; }
+    .timeline-right { padding-left: 2rem; padding-top: 0.3rem; }
+    .timeline-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .timeline-dot {
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 2px solid var(--bg2);
+      box-shadow: 0 0 12px rgba(200,168,75,0.5);
+      margin: 0.2rem 0;
+      flex-shrink: 0;
+    }
+
+    .timeline-year {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-dim);
+    }
+
+    .timeline-content-en {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .timeline-content-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-top: 0.3rem;
+    }
+
+    /* ── BOOKING ── */
+    #booking {
+      padding: 8rem 2rem;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    #booking::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(139,26,26,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .booking-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .booking-headline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.06em;
+    }
+
+    .booking-headline-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .booking-form {
+      background: var(--bg2);
+      border: 1px solid var(--border-s);
+      padding: 3.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg3);
+      border: 1px solid var(--border-s);
+      color: var(--text);
+      padding: 0.9rem 1.2rem;
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold-dim); }
+    .form-group select option { background: var(--bg3); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-full { grid-column: 1 / -1; }
+
+    .form-submit {
+      display: flex;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .btn-submit {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--gold);
+      padding: 1.1rem 4rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    }
+    .btn-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(200,168,75,0.35);
+    }
+
+    .booking-contact {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 3rem;
+      border: 1px solid var(--border-s);
+    }
+
+    .contact-item {
+      padding: 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border-s);
+    }
+    .contact-item:last-child { border-right: none; }
+
+    .contact-icon { font-size: 1.2rem; color: var(--gold); margin-bottom: 0.6rem; display: block; }
+    .contact-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .contact-value {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      color: var(--text-dim);
+    }
+    .contact-value a { color: var(--gold-dim); text-decoration: none; transition: color 0.3s; }
+    .contact-value a:hover { color: var(--gold); }
+
+    /* ── ARTIST COMMUNITY ── */
+    #community {
+      padding: 8rem 2rem;
+      background: var(--bg3);
+      text-align: center;
+    }
+
+    .community-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .community-manifesto {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      color: var(--text-dim);
+      line-height: 1.85;
+      margin-bottom: 3rem;
+    }
+    .community-manifesto em { color: var(--gold-light); font-style: normal; }
+
+    .community-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-bottom: 3rem;
+      border: 1px solid var(--border-s);
+    }
+
+    .community-item {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border-s);
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .community-item:last-child { border-right: none; }
+    .community-item:hover { background: rgba(200,168,75,0.03); }
+
+    .comm-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .comm-title-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 0.8rem;
+      color: var(--gold-dim);
+      margin-bottom: 0.8rem;
+    }
+    .comm-desc {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 4rem 2rem 2rem;
+      background: var(--bg);
+      border-top: 1px solid var(--border-s);
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo-mr {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 0.95rem;
+      color: var(--gold-dim);
+      margin-bottom: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+    .footer-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold-dim); }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-faint);
+    }
+
+    .footer-copy {
+      font-family: 'Cinzel', serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--text-faint);
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-s);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 1; height: 50px; }
+      50% { opacity: 0.3; height: 30px; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-book { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+      .impact-list { grid-template-columns: 1fr; }
+      .booking-contact { grid-template-columns: 1fr; }
+      .contact-item { border-right: none; border-bottom: 1px solid var(--border-s); }
+      .contact-item:last-child { border-bottom: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .community-items { grid-template-columns: 1fr; }
+      .community-item { border-right: none; border-bottom: 1px solid var(--border-s); }
+      .community-item:last-child { border-bottom: none; }
+      .booking-form { padding: 2rem 1.5rem; }
+      .timeline::before { left: 20px; }
+      .timeline-item { grid-template-columns: 20px 1fr; grid-template-rows: auto auto; }
+      .timeline-center { grid-column: 1; grid-row: 1; align-self: start; margin-top: 0.2rem; }
+      .timeline-left { display: none; }
+      .timeline-right { grid-column: 2; grid-row: 1; padding-left: 1.5rem; padding-right: 0; text-align: left; }
+      .timeline-year { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+      .impact-stat { padding: 2rem 1rem; }
+      .together-block { padding: 2rem 1.5rem; }
+      .about-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">स्वामिनी & दिनकर</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#swaradhya">Studio</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#community">Artists</a></li>
+    </ul>
+    <a href="#booking" class="nav-book">Book Now</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── MOBILE MENU ── -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#swaradhya" onclick="closeMobile()">Studio</a>
+    <a href="#impact" onclick="closeMobile()">Impact</a>
+    <a href="#journey" onclick="closeMobile()">Journey</a>
+    <a href="#community" onclick="closeMobile()">Artists</a>
+    <a href="#booking" onclick="closeMobile()" style="color:var(--gold)">Book Now</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-record-badge">World Record Holders · ४०१ Hours Continuous Singing</div>
+    <h1 class="hero-title">
+      Swamini
+      <span class="hero-amp">& </span>
+      Dinkar Tayade
+    </h1>
+    <p class="hero-tagline-en">Eighteen years. One voice. Countless lives touched.</p>
+    <p class="hero-tagline-mr devanagari">अठरा वर्षे. एक स्वर. अगणित स्पर्श.</p>
+    <div class="hero-divider"></div>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn-primary">Book a Performance</a>
+      <a href="#about" class="btn-secondary">Our Journey</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── CINEMATIC INTRO ── -->
+  <section id="cinematic">
+    <div class="cinematic-inner">
+      <div class="section-label">The Story</div>
+
+      <p class="cinematic-text-en">
+        In a country where music is not merely art —<br />
+        it is <strong>prayer, resistance, and memory</strong> —<br />
+        there are two voices that chose to sing<br />
+        not for fame, but for <strong>truth</strong>.
+      </p>
+
+      <p class="cinematic-text-en" style="margin-top: 2rem;">
+        She learned music not in a classroom,<br />
+        but through a <strong>radio, in silence, before dawn</strong>.<br />
+        He carried his first songs across <strong>tribal villages</strong>,<br />
+        before the city ever knew his name.
+      </p>
+
+      <p class="cinematic-text-en" style="margin-top: 2rem;">
+        Together, they did not just perform.<br />
+        They <strong>built platforms for those who had none</strong>.<br />
+        They sang in prisons. They healed with music.<br />
+        They held the world record — <strong>401 hours without pause</strong>.
+      </p>
+
+      <p class="cinematic-text-en" style="margin-top: 2rem;">
+        This is not a biography.<br />
+        This is a <strong>testament</strong>.
+      </p>
+
+      <div class="cinematic-divider">◆</div>
+
+      <p class="cinematic-text-mr devanagari">
+        ज्या देशात संगीत ही केवळ कला नाही —<br />
+        ती <strong>प्रार्थना आहे, प्रतिकार आहे, स्मृती आहे</strong> —<br />
+        तिथे दोन स्वर असे आहेत<br />
+        ज्यांनी प्रसिद्धीसाठी नव्हे, <strong>सत्यासाठी</strong> गायले.
+      </p>
+
+      <p class="cinematic-text-mr devanagari" style="margin-top: 1.5rem;">
+        तिने संगीत शाळेत नव्हे,<br />
+        <strong>पहाटेच्या रेडिओवर, शांततेत</strong> शिकले.<br />
+        त्याने आपली पहिली गाणी <strong>आदिवासी पाड्यांत</strong> गायली,<br />
+        शहराला त्याचे नाव कळण्यापूर्वीच.
+      </p>
+
+      <p class="cinematic-text-mr devanagari" style="margin-top: 1.5rem;">
+        एकत्र आल्यावर त्यांनी केवळ सादरीकरण केले नाही —<br />
+        त्यांनी <strong>ज्यांना व्यासपीठ नव्हते त्यांच्यासाठी व्यासपीठ उभे केले</strong>.<br />
+        तुरुंगात गायले. संगीताने उपचार केले.<br />
+        <strong>४०१ तास न थांबता</strong> — विश्वविक्रम.
+      </p>
+
+      <p class="cinematic-text-mr devanagari" style="margin-top: 1.5rem;">
+        हे जीवनचरित्र नाही.<br />
+        हे एक <strong>साक्ष</strong> आहे.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="section-label reveal">Who We Are · आम्ही कोण आहोत</div>
+    <h2 class="section-heading reveal reveal-delay-1">Two Artists. One Mission.</h2>
+    <p class="section-heading-mr devanagari reveal reveal-delay-2">दोन कलाकार. एक ध्येय.</p>
+
+    <div class="about-grid">
+      <div class="about-card reveal reveal-delay-1">
+        <div class="about-role">Singer · Therapist · Radio Artist</div>
+        <h3 class="about-name">Swamini Tayade</h3>
+        <p class="about-name-mr devanagari">स्वामिनी तायडे</p>
+        <p class="about-story">
+          She began with no teacher, no school, no stage — only a radio and an unrelenting
+          desire to understand music from the inside out. She absorbed every raga, every
+          nuance, through listening alone. Then college opened a door: university stages,
+          national youth festivals, and the validation of every quiet, disciplined hour
+          she had given to music before anyone noticed.
+        </p>
+        <p class="about-story" style="margin-top:1rem; font-style:normal; font-size:0.95rem;">
+          Today she performs at government events, hosts music shows, delivers music therapy
+          to special needs children, psychiatric patients, and institutions — carrying music
+          as both art and medicine.
+        </p>
+        <div class="about-tags">
+          <span class="tag">MA Music</span>
+          <span class="tag">Music Therapist</span>
+          <span class="tag">Radio Artist</span>
+          <span class="tag">Voice Over</span>
+          <span class="tag">Show Host</span>
+          <span class="tag">Playback Singer</span>
+        </div>
+      </div>
+
+      <div class="about-card reveal reveal-delay-2">
+        <div class="about-role">Lyricist · Composer · Photographer</div>
+        <h3 class="about-name">Dinkar Tayade</h3>
+        <p class="about-name-mr devanagari">दिनकर तायडे</p>
+        <p class="about-story">
+          From the adivasi villages of Vidarbha to the stages of Amravati — this is not
+          a career. It is a calling. He wrote songs for movements before he wrote them
+          for himself. Social anthems, Shivjayanti tributes, Phule-Ambedkar chळvळ compositions,
+          flood relief fundraisers, albums for saints and for the community.
+        </p>
+        <p class="about-story" style="margin-top:1rem; font-style:normal; font-size:0.95rem;">
+          He built Amravati's first karaoke studio, not for profit — to give a platform
+          to artists who had none. He performs in prisons. He sings for the forgotten.
+          And he has never once asked for anything in return but the music itself.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Lyricist</span>
+          <span class="tag">Composer</span>
+          <span class="tag">Photographer</span>
+          <span class="tag">Event Organiser</span>
+          <span class="tag">Entrepreneur</span>
+          <span class="tag">Album Artist</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="together-block reveal" style="margin-top:4rem;">
+      <p>
+        Music brought them together <strong>fifteen years ago</strong>.<br />
+        It remains the reason they stay together.<br />
+        As life partners, creative partners, and builders of a platform<br />
+        that neither could have created alone.
+      </p>
+      <p class="devanagari" style="margin-top:1.5rem; font-size:0.95rem; color:var(--text-faint);">
+        संगीताने त्यांना एकत्र आणले — आणि संगीतच त्यांना एकत्र ठेवते.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── WORLD RECORD ── -->
+  <section id="record">
+    <div class="record-inner">
+      <div class="section-label reveal" style="justify-content:center;">World Record · विश्वविक्रम</div>
+      <div class="record-number reveal reveal-delay-1">401</div>
+      <div class="record-unit reveal reveal-delay-2">Hours · Continuous Singing · Without Pause</div>
+      <p class="record-title reveal reveal-delay-3">
+        Longest Singing Marathon — World Record Holders
+      </p>
+      <p class="record-title-mr devanagari reveal reveal-delay-4">
+        सर्वाधिक दीर्घकाळ गायन — विश्वविक्रम धारक
+      </p>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section id="services">
+    <div class="section-label reveal" style="justify-content:center;">What We Offer · आम्ही काय देतो</div>
+    <h2 class="section-heading reveal reveal-delay-1">Book a Performance</h2>
+    <p class="section-heading-mr devanagari reveal reveal-delay-2">कार्यक्रम बुक करा</p>
+
+    <div class="services-grid reveal reveal-delay-1">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-title-en">Live Performances</div>
+        <div class="service-title-mr devanagari">थेट कार्यक्रम</div>
+        <ul class="service-items">
+          <li>Live Orchestra Shows</li>
+          <li>Unplugged & Acoustic Sets</li>
+          <li>Diwali Prabhat & Sandhya Sangeet</li>
+          <li>Deshbhakti & Patriotic Events</li>
+          <li>Wedding & Special Occasions</li>
+          <li>Corporate & Institutional Events</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <div class="service-title-en">Music Creation</div>
+        <div class="service-title-mr devanagari">संगीत निर्मिती</div>
+        <ul class="service-items">
+          <li>Original Song & Album Production</li>
+          <li>Social & Cultural Theme Albums</li>
+          <li>Anthem Songs for Movements & Groups</li>
+          <li>Compositions for New Poets & Lyrics</li>
+          <li>Karaoke Tracks</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-title-en">Voice & Media</div>
+        <div class="service-title-mr devanagari">आवाज व माध्यम</div>
+        <ul class="service-items">
+          <li>Playback Singing</li>
+          <li>Professional Voice Over</li>
+          <li>Show Hosting & Anchoring</li>
+          <li>Radio Artist & Programs</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <div class="service-title-en">Competitions & Reality Shows</div>
+        <div class="service-title-mr devanagari">स्पर्धा व रिअॅलिटी शो</div>
+        <ul class="service-items">
+          <li>Sangeet Spardha (Music Competitions)</li>
+          <li>Reality Show Organisation</li>
+          <li>Sangeet Katte (Music Roundtables)</li>
+          <li>Government Cultural Programs</li>
+          <li>Social Awareness Campaigns</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3.5rem;" class="reveal">
+      <a href="#booking" class="btn-primary">Enquire for Booking</a>
+    </div>
+  </section>
+
+  <!-- ── SWARADHYA STUDIO ── -->
+  <section id="swaradhya">
+    <div class="swaradhya-inner">
+      <div class="section-label reveal" style="justify-content:center;">Our Studio</div>
+      <div class="studio-name reveal reveal-delay-1">Swaradhya</div>
+      <div class="studio-name-mr devanagari reveal reveal-delay-2">स्वराध्या Studio</div>
+
+      <p class="studio-manifesto reveal reveal-delay-3">
+        Swaradhya was not created as a business.<br /><br />
+        It was created as a <em>space for artists who had no space</em>.<br /><br />
+        Amravati's first karaoke studio. A home for beginners.<br />
+        A stage for those who were told they weren't ready.<br /><br />
+        Here, voices find courage.<br />
+        Raw talent finds an audience.<br />
+        And music — real, human, imperfect music —<br />
+        <em>finds its reason to exist</em>.
+      </p>
+
+      <p class="studio-manifesto devanagari reveal" style="font-size:1rem; margin-top:2rem; color:var(--text-faint);">
+        स्वराध्या एक व्यवसाय नाही — ती एक <em>संधी</em> आहे.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── IMPACT ── -->
+  <section id="impact">
+    <div class="section-label reveal" style="justify-content:center;">Impact · योगदान</div>
+    <h2 class="section-heading reveal reveal-delay-1">Lives Reached</h2>
+    <p class="section-heading-mr devanagari reveal reveal-delay-2">स्पर्शलेली जीवने</p>
+
+    <div class="impact-grid reveal reveal-delay-1">
+      <div class="impact-stat">
+        <span class="impact-num">18+</span>
+        <span class="impact-label">Years of Service</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-num">401</span>
+        <span class="impact-label">Hours World Record</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-num">500+</span>
+        <span class="impact-label">Live Performances</span>
+      </div>
+      <div class="impact-stat">
+        <span class="impact-num">9K+</span>
+        <span class="impact-label">YouTube Subscribers</span>
+      </div>
+    </div>
+
+    <div class="impact-list reveal reveal-delay-2">
+      <div class="impact-item">
+        <span class="impact-icon">◆</span>
+        <span class="impact-text">Music therapy sessions for special needs children and psychiatric institutions across Vidarbha</span>
+      </div>
+      <div class="impact-item">
+        <span class="impact-icon">◆</span>
+        <span class="impact-text">Performances at Amravati Jail — entertainment and awareness programs for inmates</span>
+      </div>
+      <div class="impact-item">
+        <span class="impact-icon">◆</span>
+        <span class="impact-text">Fundraising concerts for flood relief, blind welfare, orphanages, and underprivileged students</span>
+      </div>
+      <div class="impact-item">
+        <span class="impact-icon">◆</span>
+        <span class="impact-text">18-year association with Samarpan Pratishtan — programs and fund collection for social welfare</span>
+      </div>
+      <div class="impact-item">
+        <span class="impact-icon">◆</span>
+        <span class="impact-text">Social movement albums — Shivjayanti, Phule-Ambedkar, adivasi and rural community anthems</span>
+      </div>
+      <div class="impact-item">
+        <span class="impact-icon">◆</span>
+        <span class="impact-text">Amravati's first karaoke studio — platform created for amateur artists with zero stage access</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── JOURNEY ── -->
+  <section id="journey">
+    <div class="section-label reveal" style="justify-content:center;">Our Timeline · आमचा प्रवास</div>
+    <h2 class="section-heading reveal reveal-delay-1">The Journey</h2>
+    <p class="section-heading-mr devanagari reveal reveal-delay-2">एक अविस्मरणीय प्रवास</p>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-year">Early Years</div>
+        </div>
+        <div class="timeline-center"><div class="timeline-dot"></div></div>
+        <div class="timeline-right">
+          <div class="timeline-content-en">Swamini learns music through radio, observation, and community gatherings — without formal training, without a guru, with only devotion.</div>
+          <div class="timeline-content-mr devanagari">स्वामिनी रेडिओ व इतरांच्या बैठकींमधून संगीत शिकते — कोणतीही औपचारिक शिक्षण नाही, फक्त समर्पण.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-year">Village Stages</div>
+        </div>
+        <div class="timeline-center"><div class="timeline-dot"></div></div>
+        <div class="timeline-right">
+          <div class="timeline-content-en">Dinkar performs at adivasi villages and local programs — building a reputation through raw talent, social spirit, and joyful energy.</div>
+          <div class="timeline-content-mr devanagari">दिनकर आदिवासी पाड्यांत आणि स्थानिक कार्यक्रमांमध्ये गातो — खऱ्या प्रतिभेतून नाव कमावतो.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-year">University Stage</div>
+        </div>
+        <div class="timeline-center"><div class="timeline-dot"></div></div>
+        <div class="timeline-right">
+          <div class="timeline-content-en">Swamini reaches university and All India Youth Festival — first time performing before major artists. Every word, every note, absorbed deeply.</div>
+          <div class="timeline-content-mr devanagari">स्वामिनी विद्यापीठ आणि अखिल भारतीय युवा महोत्सवात पोहोचते — मोठ्या कलाकारांसमोर पहिल्यांदा सादरीकरण.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-year">Together</div>
+        </div>
+        <div class="timeline-center"><div class="timeline-dot"></div></div>
+        <div class="timeline-right">
+          <div class="timeline-content-en">Swamini and Dinkar find each other through music. Their personal and professional journey begins as one — built on love, shared purpose, and two daughters.</div>
+          <div class="timeline-content-mr devanagari">संगीताने स्वामिनी व दिनकरला एकत्र आणले. दोन मुलींसह, एक कुटुंब आणि एक ध्येय.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-year">Swaradhya</div>
+        </div>
+        <div class="timeline-center"><div class="timeline-dot"></div></div>
+        <div class="timeline-right">
+          <div class="timeline-content-en">Swaradhya Studio founded — Amravati's first karaoke studio. Original albums produced. A platform for those without one is born.</div>
+          <div class="timeline-content-mr devanagari">स्वराध्या स्टुडिओची स्थापना — अमरावतीचा पहिला कराओके स्टुडिओ. मूळ अल्बम. एक व्यासपीठ जन्माला येते.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-year">World Record</div>
+        </div>
+        <div class="timeline-center"><div class="timeline-dot"></div></div>
+        <div class="timeline-right">
+          <div class="timeline-content-en">401 continuous hours of singing — World Record established. Maharashtra witnesses an extraordinary act of dedication to music.</div>
+          <div class="timeline-content-mr devanagari">४०१ तास सतत गायन — विश्वविक्रम. महाराष्ट्र संगीतावरील असाधारण निष्ठेचा साक्षीदार होतो.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <div class="timeline-year">Now</div>
+        </div>
+        <div class="timeline-center"><div class="timeline-dot"></div></div>
+        <div class="timeline-right">
+          <div class="timeline-content-en">Live shows, original music, music therapy, community platforms — the journey continues. In an age of AI, keeping human music alive.</div>
+          <div class="timeline-content-mr devanagari">थेट कार्यक्रम, मूळ संगीत, संगीत थेरपी — प्रवास चालू. AI च्या युगात मानवी संगीत जिवंत ठेवण्याचा प्रयत्न.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOOKING FORM ── -->
+  <section id="booking">
+    <div class="booking-inner">
+      <div class="section-label reveal" style="justify-content:center;">Book · बुकिंग</div>
+      <h2 class="booking-headline reveal reveal-delay-1">Book a Performance</h2>
+      <p class="booking-headline-mr devanagari reveal reveal-delay-2">कार्यक्रमासाठी संपर्क करा</p>
+
+      <div class="booking-form reveal reveal-delay-3">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name · नाव</label>
+            <input type="text" id="name" placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone · फोन</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXXXXXXX" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email · ईमेल</label>
+            <input type="email" id="email" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="event-type">Event Type · कार्यक्रम प्रकार</label>
+            <select id="event-type">
+              <option value="" disabled selected>Select event type</option>
+              <option>Live Orchestra Show</option>
+              <option>Diwali Prabhat / Sandhya Sangeet</option>
+              <option>Wedding / Personal Occasion</option>
+              <option>Corporate / Institutional Event</option>
+              <option>Deshbhakti / Patriotic Program</option>
+              <option>Music Competition / Reality Show</option>
+              <option>Social / Cultural Program</option>
+              <option>Karaoke / Open Mic</option>
+              <option>Voice Over / Playback</option>
+              <option>Original Album / Composition</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="event-date">Event Date · तारीख</label>
+            <input type="date" id="event-date" />
+          </div>
+          <div class="form-group">
+            <label for="location">Location · ठिकाण</label>
+            <input type="text" id="location" placeholder="City / Venue" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group form-full">
+            <label for="message">Message · संदेश</label>
+            <textarea id="message" placeholder="Tell us about your event, vision, or any special requirements..."></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button class="btn-submit" onclick="handleBookingSubmit()">Send Enquiry · पाठवा</button>
+        </div>
+      </div>
+
+      <div class="booking-contact reveal">
+        <div class="contact-item">
+          <span class="contact-icon">✉</span>
+          <span class="contact-label">Email</span>
+          <span class="contact-value"><a href="mailto:swaminidinkartayade@gmail.com">swaminidinkartayade@gmail.com</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">☎</span>
+          <span class="contact-label">Phone / WhatsApp</span>
+          <span class="contact-value"><a href="tel:+919XXXXXXXXX">+91 9X XXXX XXXX</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">◉</span>
+          <span class="contact-label">Based In</span>
+          <span class="contact-value">Amravati, Maharashtra</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ARTIST COMMUNITY ── -->
+  <section id="community">
+    <div class="community-inner">
+      <div class="section-label reveal" style="justify-content:center;">For Artists · कलाकारांसाठी</div>
+      <h2 class="section-heading reveal reveal-delay-1">You Deserve a Platform</h2>
+      <p class="section-heading-mr devanagari reveal reveal-delay-2">तुम्हाला व्यासपीठ मिळाले पाहिजे</p>
+
+      <p class="community-manifesto reveal reveal-delay-3">
+        We know what it feels like to have talent<br />
+        and <em>no stage to show it on</em>.<br /><br />
+        We built Swaradhya because we refused to let that stop us —<br />
+        and we refuse to let it stop <em>you</em>.
+      </p>
+
+      <div class="community-items reveal">
+        <div class="community-item">
+          <div class="comm-title">Perform</div>
+          <div class="comm-title-mr devanagari">सादर करा</div>
+          <div class="comm-desc">Open mic, karaoke, and competition platforms where new voices can perform without fear of judgment</div>
+        </div>
+        <div class="community-item">
+          <div class="comm-title">Collaborate</div>
+          <div class="comm-title-mr devanagari">सहयोग करा</div>
+          <div class="comm-desc">Work with us on original productions, social albums, or community music projects that create real impact</div>
+        </div>
+        <div class="community-item">
+          <div class="comm-title">Grow</div>
+          <div class="comm-title-mr devanagari">वाढा</div>
+          <div class="comm-desc">Learn from live experience, feedback, and a community of artists who understand the struggle of building from nothing</div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:2.5rem;">
+        <a href="#booking" class="btn-secondary">Connect With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-logo">Swamini & Dinkar Tayade</div>
+    <div class="footer-logo-mr devanagari">स्वामिनी आणि दिनकर तायडे</div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#swaradhya">Swaradhya</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#community">Artists</a></li>
+      <li><a href="#booking">Book</a></li>
+    </ul>
+    <p class="footer-tagline">
+      "Keeping original music alive — one voice, one stage, one platform at a time."
+    </p>
+    <p class="footer-tagline devanagari" style="margin-top:0.5rem; font-size:0.85rem; color:var(--text-faint);">
+      "मूळ संगीत जिवंत ठेवण्याचा प्रयत्न — एक स्वर, एक रंगमंच, एक व्यासपीठ."
+    </p>
+    <div class="footer-copy">
+      © 2025 Swamini & Dinkar Tayade · Amravati, Maharashtra · All rights reserved
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ── -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Counter animation for impact stats
+    function animateCounter(el, target, suffix = '') {
+      let start = 0;
+      const duration = 1800;
+      const step = 16;
+      const increment = target / (duration / step);
+      const timer = setInterval(() => {
+        start += increment;
+        if (start >= target) { start = target; clearInterval(timer); }
+        el.textContent = Math.floor(start) + suffix;
+      }, step);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const nums = e.target.querySelectorAll('.impact-num');
+          const values = [18, 401, 500, 9];
+          const suffixes = ['+', '', '+', 'K+'];
+          nums.forEach((n, i) => animateCounter(n, values[i], suffixes[i]));
+          statsObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    const impactGrid = document.querySelector('.impact-grid');
+    if (impactGrid) statsObserver.observe(impactGrid);
+
+    // Booking form submit handler
+    function handleBookingSubmit() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const eventType = document.getElementById('event-type').value;
+      if (!name || !phone || !eventType) {
+        alert('Please fill in your name, phone number, and event type to proceed.');
+        return;
+      }
+      // Compose WhatsApp message
+      const msg = encodeURIComponent(
+        `*New Booking Enquiry*\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email || 'Not provided'}\nEvent: ${eventType}\nDate: ${document.getElementById('event-date').value || 'TBD'}\nLocation: ${document.getElementById('location').value || 'TBD'}\n\nMessage: ${document.getElementById('message').value || 'None'}`
+      );
+      window.open(`https://wa.me/91XXXXXXXXXX?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
