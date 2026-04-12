@@ -1,555 +1,388 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Admin — Dinkar & Swamini Website</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #07050b; --bg2: #0d0a14; --bg3: #131020;
-      --gold: #c8a84b; --gold-d: #7a5f2a; --gold-l: #e0c87a;
-      --text: #e8d9be; --text-2: #a89070; --text-3: #5a4830;
-      --green: #2a7a3a; --green-l: #4ab05e;
-      --border: rgba(200,168,75,0.16); --border-s: rgba(200,168,75,0.07);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: 'EB Garamond', serif; font-size: 1rem; line-height: 1.7; }
-
-    /* ── LOGIN SCREEN ── */
-    #login-screen {
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 2rem; text-align: center;
-    }
-    .login-box {
-      width: 100%; max-width: 420px;
-      background: var(--bg2);
-      border: 1px solid var(--border-s);
-      padding: 3rem 2.5rem;
-    }
-    .login-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.1rem; letter-spacing: 0.1em;
-      color: var(--gold); margin-bottom: 0.4rem;
-    }
-    .login-sub { font-size: 0.85rem; color: var(--text-3); margin-bottom: 2.5rem; }
-    .login-box label {
-      font-family: 'Cinzel', serif;
-      font-size: 0.55rem; letter-spacing: 0.25em;
-      text-transform: uppercase; color: var(--gold-d);
-      display: block; margin-bottom: 0.4rem; text-align: left;
-    }
-    .login-box input[type="password"] {
-      width: 100%; background: var(--bg3);
-      border: 1px solid var(--border-s); color: var(--text);
-      padding: 0.8rem 1rem; font-family: 'EB Garamond', serif;
-      font-size: 1rem; outline: none; margin-bottom: 1.5rem;
-      transition: border-color 0.3s; letter-spacing: 0.15em;
-    }
-    .login-box input:focus { border-color: var(--gold-d); }
-    .login-btn {
-      font-family: 'Cinzel', serif;
-      font-size: 0.65rem; letter-spacing: 0.22em;
-      text-transform: uppercase;
-      background: var(--gold); color: var(--bg);
-      border: none; padding: 0.85rem 2.5rem;
-      cursor: pointer; width: 100%;
-      transition: background 0.3s;
-    }
-    .login-btn:hover { background: var(--gold-l); }
-    .login-err {
-      color: #b52a2a; font-size: 0.85rem;
-      margin-top: 1rem; display: none;
-    }
-
-    /* ── ADMIN PANEL ── */
-    #admin-panel { display: none; }
-
-    .adm-nav {
-      background: var(--bg2);
-      border-bottom: 1px solid var(--border-s);
-      padding: 1rem 2.5rem;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .adm-nav-logo { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.15em; color: var(--gold); }
-    .adm-logout {
-      font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--text-3);
-      background: none; border: 1px solid var(--border-s);
-      padding: 0.4rem 0.9rem; cursor: pointer; transition: color 0.3s, border-color 0.3s;
-    }
-    .adm-logout:hover { color: var(--text); border-color: var(--border); }
-
-    .adm-main { max-width: 960px; margin: 0 auto; padding: 3.5rem 2rem 6rem; }
-
-    .adm-welcome {
-      font-family: 'Cinzel', serif;
-      font-size: 1.6rem; color: var(--text);
-      margin-bottom: 0.3rem;
-    }
-    .adm-welcome-sub { color: var(--text-3); font-size: 0.9rem; margin-bottom: 3rem; }
-
-    /* Tabs */
-    .adm-tabs {
-      display: flex; gap: 0; border-bottom: 1px solid var(--border-s);
-      margin-bottom: 3rem;
-    }
-    .adm-tab {
-      font-family: 'Cinzel', serif; font-size: 0.62rem;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--text-3); padding: 0.8rem 1.8rem;
-      border: none; background: none; cursor: pointer;
-      border-bottom: 2px solid transparent; transition: color 0.3s;
-      position: relative; bottom: -1px;
-    }
-    .adm-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
-    .adm-tab:hover { color: var(--text-2); }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* Section headings */
-    .adm-section-title {
-      font-family: 'Cinzel', serif;
-      font-size: 0.65rem; letter-spacing: 0.3em;
-      text-transform: uppercase; color: var(--gold-d);
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border-s);
-    }
-
-    /* Image slot cards */
-    .img-slots { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin-bottom: 3rem; }
-    .img-slot-card {
-      background: var(--bg2); border: 1px solid var(--border-s);
-      padding: 1.4rem 1.6rem;
-    }
-    .slot-filename {
-      font-family: 'Cinzel', serif; font-size: 0.6rem;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 0.3rem;
-      font-variant-ligatures: none;
-    }
-    .slot-desc { font-size: 0.88rem; color: var(--text-2); margin-bottom: 0.6rem; }
-    .slot-size { font-size: 0.78rem; color: var(--text-3); font-style: italic; }
-
-    /* Steps */
-    .adm-steps { display: flex; flex-direction: column; gap: 1.5rem; }
-    .adm-step {
-      display: grid; grid-template-columns: 2.5rem 1fr;
-      gap: 1rem; align-items: start;
-      padding: 1.4rem 1.6rem;
-      background: var(--bg2); border: 1px solid var(--border-s);
-    }
-    .step-num {
-      font-family: 'Cinzel', serif; font-size: 1.2rem;
-      font-weight: 600; color: var(--gold-d); text-align: center;
-      padding-top: 0.1rem;
-    }
-    .step-title {
-      font-family: 'Cinzel', serif; font-size: 0.85rem;
-      letter-spacing: 0.06em; color: var(--text); margin-bottom: 0.3rem;
-    }
-    .step-body { font-size: 0.9rem; color: var(--text-2); line-height: 1.65; }
-    .step-code {
-      font-family: monospace; font-size: 0.82rem;
-      background: var(--bg3); color: var(--gold);
-      padding: 0.15rem 0.5rem; border-radius: 2px;
-    }
-
-    /* Info box */
-    .adm-info {
-      background: var(--bg2); border-left: 2px solid var(--gold-d);
-      padding: 1.2rem 1.5rem; margin-bottom: 2rem;
-      font-size: 0.9rem; color: var(--text-2); line-height: 1.65;
-    }
-    .adm-info strong { color: var(--text); }
-
-    /* Editable contact fields */
-    .edit-fields { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2rem; }
-    .edit-group { display: flex; flex-direction: column; gap: 0.3rem; }
-    .edit-group label {
-      font-family: 'Cinzel', serif; font-size: 0.55rem;
-      letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-d);
-    }
-    .edit-group input {
-      background: var(--bg2); border: 1px solid var(--border-s);
-      color: var(--text); padding: 0.75rem 1rem;
-      font-family: 'EB Garamond', serif; font-size: 1rem;
-      outline: none; transition: border-color 0.3s;
-    }
-    .edit-group input:focus { border-color: var(--gold-d); }
-
-    .adm-save-btn {
-      font-family: 'Cinzel', serif; font-size: 0.62rem;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      background: var(--gold); color: var(--bg);
-      border: none; padding: 0.8rem 2.2rem; cursor: pointer;
-      transition: background 0.3s;
-    }
-    .adm-save-btn:hover { background: var(--gold-l); }
-
-    .saved-msg {
-      font-family: 'Cinzel', serif; font-size: 0.6rem;
-      letter-spacing: 0.15em; color: var(--green-l);
-      margin-left: 1rem; display: none;
-    }
-
-    /* Quick links */
-    .quick-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
-    .q-link {
-      font-family: 'Cinzel', serif; font-size: 0.6rem;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gold-d); border: 1px solid var(--border-s);
-      padding: 0.55rem 1.2rem; text-decoration: none;
-      transition: border-color 0.3s, color 0.3s;
-    }
-    .q-link:hover { border-color: var(--gold-d); color: var(--gold); }
-
-    @media (max-width: 660px) {
-      .img-slots { grid-template-columns: 1fr; }
-      .adm-main { padding: 2rem 1rem; }
-    }
-  </style>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin — Dinkar & Swamini</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#07050b;--bg2:#0e0a14;--bg3:#141020;--gold:#d4a840;--gold-l:#f0c860;--gold-d:#8a6828;--text:#f0e2cc;--text2:#c8a060;--text3:#7a6038;--grl:#4ac05e;--border:rgba(212,168,64,.18);--bs:rgba(212,168,64,.08)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:'EB Garamond',serif;font-size:17px;line-height:1.72}
+.cin{font-family:'Cinzel',serif}
+/* LOGIN */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.lbox{width:100%;max-width:400px;background:var(--bg2);border:1px solid var(--bs);padding:3rem 2.5rem;text-align:center}
+.ltitle{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);margin-bottom:.4rem}
+.lsub{font-size:.88rem;color:var(--text3);margin-bottom:2.5rem}
+.lbox label{font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);display:block;margin-bottom:.4rem;text-align:left}
+.lbox input[type=password]{width:100%;background:var(--bg3);border:1px solid var(--bs);color:var(--text);padding:.8rem 1rem;font-family:'EB Garamond',serif;font-size:1rem;outline:none;margin-bottom:1.5rem;transition:border-color .3s;letter-spacing:.12em}
+.lbox input:focus{border-color:var(--gold-d)}
+.lbtn{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;background:var(--gold);color:var(--bg);border:none;padding:.85rem;cursor:pointer;width:100%;transition:background .3s}
+.lbtn:hover{background:var(--gold-l)}
+.lerr{color:#c03020;font-size:.88rem;margin-top:1rem;display:none}
+/* PANEL */
+#panel{display:none}
+.anav{background:var(--bg2);border-bottom:1px solid var(--bs);padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between}
+.alogo{font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.14em;color:var(--gold)}
+.alout{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);background:none;border:1px solid var(--bs);padding:.4rem .9rem;cursor:pointer;transition:color .3s}
+.alout:hover{color:var(--text)}
+.amain{max-width:960px;margin:0 auto;padding:3rem 2rem 6rem}
+.awl{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--text);margin-bottom:.3rem}
+.aws{color:var(--text3);font-size:.9rem;margin-bottom:2.5rem}
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--bs);margin-bottom:2.5rem;overflow-x:auto}
+.tab{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);padding:.75rem 1.5rem;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;position:relative;bottom:-1px;transition:color .3s;white-space:nowrap}
+.tab.on{color:var(--gold);border-bottom-color:var(--gold)}.tab:hover{color:var(--text2)}
+.tp{display:none}.tp.on{display:block}
+/* SECTION TITLE */
+.ast{font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d);margin-bottom:1.2rem;padding-bottom:.5rem;border-bottom:1px solid var(--bs)}
+/* INFO */
+.info{background:var(--bg2);border-left:2px solid var(--gold-d);padding:1.1rem 1.4rem;margin-bottom:1.8rem;font-size:.92rem;color:var(--text2);line-height:1.65}
+.info strong{color:var(--text)}.info code{font-family:monospace;font-size:.82rem;background:var(--bg3);color:var(--gold);padding:.1rem .4rem}
+/* CONNECTION */
+.cstat{display:inline-flex;align-items:center;gap:.5rem;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1rem;border:1px solid var(--bs);margin-bottom:1.5rem}
+.cdot{width:8px;height:8px;border-radius:50%;background:var(--text3)}.cdot.ok{background:var(--grl)}.cdot.err{background:#c03020}
+/* SLOTS GRID */
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2rem}
+.slot{background:var(--bg2);border:1px solid var(--bs);overflow:hidden;transition:border-color .3s}.slot:hover{border-color:var(--border)}
+.sprev{width:100%;height:120px;background:var(--bg3);position:relative;overflow:hidden}
+.sprev img{width:100%;height:100%;object-fit:cover;display:block}
+.noimg{display:flex;align-items:center;justify-content:center;height:100%;font-size:.8rem;color:var(--text3);font-style:italic}
+.shead{padding:1rem 1.2rem .4rem}
+.sfn{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.sdesc{font-size:.88rem;color:var(--text2);margin-bottom:.2rem}
+.ssize{font-size:.75rem;color:var(--text3);font-style:italic;margin-bottom:.8rem}
+/* DROP ZONE */
+.dz{margin:0 1.2rem 1.2rem;border:1px dashed var(--bs);padding:1rem;text-align:center;cursor:pointer;transition:border-color .3s,background .3s;position:relative}
+.dz:hover,.dz.drag{border-color:var(--gold-d);background:rgba(212,168,64,.04)}
+.dz input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dz-ic{font-size:1.3rem;color:var(--gold-d);opacity:.5;margin-bottom:.3rem;display:block}
+.dz-t{font-family:'Cinzel',serif;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text3)}
+/* PROGRESS */
+.prog{height:2px;background:var(--bs)}.pf{height:100%;background:var(--gold);width:0%;transition:width .3s}
+/* STATUS */
+.sstat{display:flex;align-items:center;gap:.5rem;padding:.45rem 1.2rem;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);background:var(--bg3)}
+.sstat.uploading{color:var(--gold)}.sstat.done{color:var(--grl)}.sstat.error{color:#c03020}
+.sdot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+/* SETUP FORM */
+.sform{background:var(--bg2);border:1px solid var(--bs);padding:2rem;margin-bottom:2rem}
+.sg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.2rem}
+.sg label{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.sg input{background:var(--bg3);border:1px solid var(--bs);color:var(--text);padding:.75rem 1rem;font-family:'EB Garamond',serif;font-size:1rem;outline:none;transition:border-color .3s}
+.sg input:focus{border-color:var(--gold-d)}
+.sgh{font-size:.78rem;color:var(--text3);margin-top:.3rem}.sgh a{color:var(--gold-d)}
+.sbtn{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;background:var(--gold);color:var(--bg);border:none;padding:.75rem 2rem;cursor:pointer;transition:background .3s}
+.sbtn:hover{background:var(--gold-l)}
+.saved{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.14em;color:var(--grl);margin-left:1rem;display:none}
+/* EDIT FIELDS */
+.ef{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.5rem}
+.eg{display:flex;flex-direction:column;gap:.35rem}
+.eg label{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.eg input{background:var(--bg2);border:1px solid var(--bs);color:var(--text);padding:.75rem 1rem;font-family:'EB Garamond',serif;font-size:1rem;outline:none;transition:border-color .3s}
+.eg input:focus{border-color:var(--gold-d)}
+.egh{font-size:.78rem;color:var(--text3);margin-top:.3rem}
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:1.2rem}
+.step{display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;padding:1.2rem 1.4rem;background:var(--bg2);border:1px solid var(--bs)}
+.sn{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:600;color:var(--gold-d);text-align:center;padding-top:.1rem}
+.st{font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.05em;color:var(--text);margin-bottom:.3rem}
+.sb{font-size:.9rem;color:var(--text2);line-height:1.6}
+.sb a{color:var(--gold-d)}
+@media(max-width:640px){.sgrid{grid-template-columns:1fr}.amain{padding:2rem 1rem}.tabs{gap:0}}
+</style>
 </head>
 <body>
 
-<!-- ══════════════════
-     LOGIN SCREEN
-══════════════════ -->
-<div id="login-screen">
-  <div class="login-box">
-    <div class="login-title">Admin Access</div>
-    <div class="login-sub">Dinkar & Swamini — Website Manager</div>
-    <label for="pw-input">Password</label>
-    <input type="password" id="pw-input" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') doLogin()"/>
-    <button class="login-btn" onclick="doLogin()">Enter</button>
-    <div class="login-err" id="login-err">Incorrect password. Please try again.</div>
+<!-- LOGIN -->
+<div id="login">
+  <div class="lbox">
+    <div class="ltitle cin">Admin Access</div>
+    <div class="lsub">Dinkar &amp; Swamini · Website Manager</div>
+    <label for="pw">Password</label>
+    <input type="password" id="pw" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    <button class="lbtn" onclick="doLogin()">Enter</button>
+    <div class="lerr" id="lerr">Incorrect password. Please try again.</div>
   </div>
 </div>
 
-<!-- ══════════════════
-     ADMIN PANEL
-══════════════════ -->
-<div id="admin-panel">
-  <div class="adm-nav">
-    <div class="adm-nav-logo">दिनकर & स्वामिनी · Admin Panel</div>
-    <button class="adm-logout" onclick="doLogout()">Log Out</button>
+<!-- ADMIN PANEL -->
+<div id="panel">
+  <div class="anav">
+    <div class="alogo">दिनकर &amp; स्वामिनी · Admin</div>
+    <button class="alout" onclick="doLogout()">Log Out</button>
   </div>
+  <div class="amain">
+    <div class="awl cin">Website Manager</div>
+    <div class="aws">Upload photos, update contact details, add your YouTube video. No coding needed.</div>
 
-  <div class="adm-main">
-    <div class="adm-welcome">Website Manager</div>
-    <div class="adm-welcome-sub">Update images, contact details, and manage your site content via GitHub.</div>
-
-    <div class="adm-tabs">
-      <button class="adm-tab active" onclick="showTab('images', this)">Images</button>
-      <button class="adm-tab" onclick="showTab('github', this)">Upload to GitHub</button>
-      <button class="adm-tab" onclick="showTab('contacts', this)">Contact Info</button>
-      <button class="adm-tab" onclick="showTab('checklist', this)">Go-Live Checklist</button>
+    <div class="tabs">
+      <button class="tab on" onclick="showTab('photos',this)">📸 Upload Photos</button>
+      <button class="tab"    onclick="showTab('settings',this)">⚙ Settings</button>
+      <button class="tab"    onclick="showTab('guide',this)">📖 GitHub Guide</button>
     </div>
 
-    <!-- ── TAB: IMAGES ── -->
-    <div id="tab-images" class="tab-panel active">
-      <div class="adm-section-title">Image Files Needed for Your Website</div>
-      <div class="adm-info">
-        All images must be uploaded to the <strong>images/</strong> folder in your GitHub repository.
-        Use exactly the filenames listed below. Recommended: JPG format, good quality, under 2MB each.
-      </div>
+    <!-- ── PHOTOS TAB ── -->
+    <div id="tp-photos" class="tp on">
+      <div class="ast">GitHub Connection</div>
+      <div class="cstat"><div class="cdot" id="cdot"></div><span id="ctext">Checking...</span></div>
 
-      <div class="adm-section-title">Hero & Identity</div>
-      <div class="img-slots">
-        <div class="img-slot-card">
-          <div class="slot-filename">images/hero-bg.jpg</div>
-          <div class="slot-desc">Hero background — a dramatic stage, concert hall, or atmospheric performance photo. Full width, landscape.</div>
-          <div class="slot-size">Recommended: 1920×1080px landscape. Keep it dark or low-contrast.</div>
-        </div>
-        <div class="img-slot-card">
-          <div class="slot-filename">images/dinkar-portrait.jpg</div>
-          <div class="slot-desc">Dinkar — portrait photo. Ideally on stage or in a performing / creative moment.</div>
-          <div class="slot-size">Recommended: 800×600px or square. Face visible, good light.</div>
-        </div>
-        <div class="img-slot-card">
-          <div class="slot-filename">images/swamini-portrait.jpg</div>
-          <div class="slot-desc">Swamini — portrait photo. Performing, in the studio, or at mic.</div>
-          <div class="slot-size">Recommended: 800×600px or square. Face visible, good light.</div>
-        </div>
-        <div class="img-slot-card">
-          <div class="slot-filename">images/together.jpg</div>
-          <div class="slot-desc">Dinkar & Swamini together — on stage, in studio, or at an event.</div>
-          <div class="slot-size">Recommended: 1200×500px landscape. This shows inside the 'Together' block.</div>
-        </div>
+      <div class="ast">Upload Your Photos</div>
+      <div class="info">
+        <strong>How it works:</strong> Click any slot below, pick a photo from your phone or computer, and it uploads directly to your website.<br/>
+        <strong>First time?</strong> Go to the <strong>Settings tab</strong> and enter your GitHub details once — then photo upload works from any device.
       </div>
-
-      <div class="adm-section-title">World Record</div>
-      <div class="img-slots">
-        <div class="img-slot-card">
-          <div class="slot-filename">images/record-moment.jpg</div>
-          <div class="slot-desc">A photo from the 401-hour world record event — performing, or receiving the certificate.</div>
-          <div class="slot-size">Recommended: 1200×600px landscape.</div>
-        </div>
-        <div class="img-slot-card">
-          <div class="slot-filename">images/studio.jpg</div>
-          <div class="slot-desc">Swaradhya Studio — inside the studio, equipment, or a recording/karaoke session.</div>
-          <div class="slot-size">Recommended: 1200×800px. Used as faint background behind Studio section.</div>
-        </div>
-      </div>
-
-      <div class="adm-section-title">Gallery (5 Photos)</div>
-      <div class="img-slots">
-        <div class="img-slot-card">
-          <div class="slot-filename">images/performance-1.jpg</div>
-          <div class="slot-desc">Gallery item 1 — Large featured image (spans 2 rows). Best live performance photo.</div>
-          <div class="slot-size">Recommended: 600×520px portrait. This is the MAIN gallery photo.</div>
-        </div>
-        <div class="img-slot-card">
-          <div class="slot-filename">images/performance-2.jpg</div>
-          <div class="slot-desc">Gallery item 2 — Stage moment, audience, or performance energy.</div>
-          <div class="slot-size">Recommended: 600×260px landscape.</div>
-        </div>
-        <div class="img-slot-card">
-          <div class="slot-filename">images/performance-3.jpg</div>
-          <div class="slot-desc">Gallery item 3 — Studio session, karaoke event, or behind-the-scenes.</div>
-          <div class="slot-size">Recommended: 600×260px landscape.</div>
-        </div>
-        <div class="img-slot-card">
-          <div class="slot-filename">images/performance-4.jpg</div>
-          <div class="slot-desc">Gallery item 4 — Community event, social program, or charity concert.</div>
-          <div class="slot-size">Recommended: 600×260px landscape.</div>
-        </div>
-        <div class="img-slot-card">
-          <div class="slot-filename">images/performance-5.jpg</div>
-          <div class="slot-desc">Gallery item 5 — World record moment, award, or crowd shot.</div>
-          <div class="slot-size">Recommended: 600×260px landscape.</div>
-        </div>
-      </div>
+      <div class="sgrid" id="sgrid"></div>
     </div>
 
-    <!-- ── TAB: GITHUB UPLOAD ── -->
-    <div id="tab-github" class="tab-panel">
-      <div class="adm-section-title">How to Upload Images & Update Your Site</div>
-      <div class="adm-info">
-        Your website is hosted on <strong>Vercel</strong> and connected to your <strong>GitHub</strong> repository.
-        Every time you update a file on GitHub, Vercel automatically redeploys your site within 60 seconds.
-        No coding needed.
+    <!-- ── SETTINGS TAB ── -->
+    <div id="tp-settings" class="tp">
+      <div class="ast">GitHub Connection (Required for Photo Upload)</div>
+      <div class="info">Enter these once. Your photos will upload directly without opening GitHub. Details are saved on this device only.</div>
+      <div class="sform">
+        <div class="sg">
+          <label>GitHub Username</label>
+          <input type="text" id="gh-u" placeholder="e.g. dinkar-swamini"/>
+        </div>
+        <div class="sg">
+          <label>Repository Name</label>
+          <input type="text" id="gh-r" placeholder="e.g. swaradhya-website"/>
+        </div>
+        <div class="sg">
+          <label>GitHub Personal Access Token</label>
+          <input type="password" id="gh-t" placeholder="ghp_xxxxxxxxxxxxxxxx"/>
+          <div class="sgh">Create at: <a href="https://github.com/settings/tokens/new" target="_blank">github.com/settings/tokens/new</a> — tick the <strong>repo</strong> checkbox only. Copy and paste the token here.</div>
+        </div>
+        <button class="sbtn" onclick="saveGH()">Save &amp; Test Connection</button>
+        <span class="saved" id="gh-sv">✓ Connected!</span>
       </div>
 
-      <div class="adm-section-title" style="margin-top:2rem;">Step-by-Step: Upload Images</div>
-      <div class="adm-steps">
-        <div class="adm-step">
-          <div class="step-num">1</div>
-          <div>
-            <div class="step-title">Go to your GitHub repository</div>
-            <div class="step-body">Open <strong>github.com</strong> and log in. Click on your repository: <span class="step-code">swamini-dinkar-website</span></div>
-          </div>
+      <div class="ast">Contact Details</div>
+      <div class="info">Update here and click Save. Your phone number and email will update automatically on the booking form and contact section of the website.</div>
+      <div class="ef">
+        <div class="eg">
+          <label>WhatsApp / Phone (country code + number, no + or spaces)</label>
+          <input type="text" id="s-ph" placeholder="919922855154"/>
+          <div class="egh">Dinkar Tayde: 919922855154 · Example format: country code + number, no spaces</div>
         </div>
-        <div class="adm-step">
-          <div class="step-num">2</div>
-          <div>
-            <div class="step-title">Open the images folder</div>
-            <div class="step-body">Click on the <span class="step-code">images</span> folder. If it doesn't exist yet, you'll create it in the next step.</div>
-          </div>
+        <div class="eg">
+          <label>Email Address</label>
+          <input type="text" id="s-em" placeholder="swaminis88@gmail.com"/>
         </div>
-        <div class="adm-step">
-          <div class="step-num">3</div>
-          <div>
-            <div class="step-title">Upload your image files</div>
-            <div class="step-body">Click <strong>"Add file"</strong> → <strong>"Upload files"</strong>. Drag your photos and drop them here. Rename them BEFORE uploading to match the exact filenames listed in the Images tab (e.g. <span class="step-code">dinkar-portrait.jpg</span>). Then click <strong>"Commit changes"</strong>.</div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num">4</div>
-          <div>
-            <div class="step-title">Wait 60 seconds</div>
-            <div class="step-body">Vercel detects the change and rebuilds your site automatically. Visit your website URL — your images will appear.</div>
-          </div>
+        <div class="eg">
+          <label>YouTube Video ID</label>
+          <input type="text" id="s-yt" placeholder="dQw4w9WgXcQ"/>
+          <div class="egh">From your YouTube URL: youtube.com/watch?v=<strong>THIS_PART_HERE</strong></div>
         </div>
       </div>
+      <button class="sbtn" onclick="saveSettings()">Save Settings</button>
+      <span class="saved" id="set-sv">✓ Saved</span>
 
-      <div class="adm-section-title" style="margin-top:3rem;">Step-by-Step: Edit Website Text</div>
-      <div class="adm-steps">
-        <div class="adm-step">
-          <div class="step-num">1</div>
-          <div>
-            <div class="step-title">Open index.html on GitHub</div>
-            <div class="step-body">Go to your repository → click on <span class="step-code">index.html</span></div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num">2</div>
-          <div>
-            <div class="step-title">Click the pencil icon to edit</div>
-            <div class="step-body">Click the <strong>✏ pencil icon</strong> (top right of the file). This opens a text editor.</div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num">3</div>
-          <div>
-            <div class="step-title">Use Ctrl+F (Find) to locate what you want to change</div>
-            <div class="step-body">Press <strong>Ctrl+F</strong> to search. For example: search for your email address, phone number, or any text visible on the site. Change only the text between the HTML tags — don't delete the tags themselves.</div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num">4</div>
-          <div>
-            <div class="step-title">Update phone number in the booking button</div>
-            <div class="step-body">Search for <span class="step-code">91XXXXXXXXXX</span> (appears twice). Replace both with your actual mobile number with country code, no spaces. Example: <span class="step-code">919876543210</span></div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num">5</div>
-          <div>
-            <div class="step-title">Commit changes</div>
-            <div class="step-body">Scroll down, click <strong>"Commit changes"</strong>. Your site updates in 60 seconds.</div>
-          </div>
-        </div>
+      <div class="ast" style="margin-top:2rem">Admin Password</div>
+      <div class="info">To change the password: open <code>admin.html</code> on GitHub → find <code>const PW='swaradhya2025'</code> → change the value → commit changes.</div>
+    </div>
+
+    <!-- ── GUIDE TAB ── -->
+    <div id="tp-guide" class="tp">
+      <div class="ast">How to Create a GitHub Personal Access Token (One Time)</div>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div><div class="st">Go to github.com and log in</div><div class="sb">Open <a href="https://github.com" target="_blank">github.com</a> and sign in to your account.</div></div></div>
+        <div class="step"><div class="sn">2</div><div><div class="st">Open Settings → Developer settings → Personal access tokens</div><div class="sb">Click your profile picture (top right) → Settings → scroll down to "Developer settings" → "Personal access tokens" → "Tokens (classic)".</div></div></div>
+        <div class="step"><div class="sn">3</div><div><div class="st">Generate a new token</div><div class="sb">Click "Generate new token (classic)". Give it a name like "Website Admin". Set Expiration to "No expiration". Tick the box next to <strong>repo</strong>. Click "Generate token".</div></div></div>
+        <div class="step"><div class="sn">4</div><div><div class="st">Copy and paste into Settings tab</div><div class="sb">Copy the token (starts with ghp_). Go to the Settings tab here and paste it. <strong>Important:</strong> GitHub shows this token only once. If you lose it, generate a new one.</div></div></div>
       </div>
 
-      <div class="quick-links">
-        <a href="https://github.com" target="_blank" class="q-link">→ Open GitHub</a>
-        <a href="https://vercel.com/dashboard" target="_blank" class="q-link">→ Open Vercel</a>
-        <a href="index.html" class="q-link">→ View Website</a>
+      <div class="ast" style="margin-top:2rem">How Photo Upload Works</div>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div><div class="st">Click any photo slot in the Photos tab</div><div class="sb">A file picker opens. Choose your photo from your phone, computer, or WhatsApp downloads.</div></div></div>
+        <div class="step"><div class="sn">2</div><div><div class="st">The photo uploads automatically</div><div class="sb">You will see "Uploading..." with a progress bar. Then "✓ Uploaded". This usually takes 5–20 seconds depending on your internet.</div></div></div>
+        <div class="step"><div class="sn">3</div><div><div class="st">Your website updates in about 60 seconds</div><div class="sb">Vercel detects the new photo on GitHub and rebuilds your site automatically. Open your website after 60 seconds — your photo will be visible.</div></div></div>
+      </div>
+
+      <div class="ast" style="margin-top:2rem">Image Naming Reference</div>
+      <div class="info">
+        The table below shows each photo slot, its filename, and where it appears on the website.
+        You do not need to rename files manually if you use the upload slots above — the system handles that automatically.
+        If uploading directly to GitHub instead, use these exact filenames inside an <code>images/</code> folder.
+      </div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:.88rem">
+          <thead>
+            <tr style="background:var(--bg3);font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)">
+              <th style="padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bs)">#</th>
+              <th style="padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bs)">File Name</th>
+              <th style="padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bs)">Where Used</th>
+              <th style="padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bs)">Best Photo Type</th>
+            </tr>
+          </thead>
+          <tbody id="imgTable"></tbody>
+        </table>
       </div>
     </div>
 
-    <!-- ── TAB: CONTACTS ── -->
-    <div id="tab-contacts" class="tab-panel">
-      <div class="adm-section-title">Contact Details Reference</div>
-      <div class="adm-info">
-        These values are shown here for your reference.
-        To update them on the live site, edit <strong>index.html</strong> on GitHub using the steps in the Upload tab.
-        Search for the text you want to change and replace it.
-      </div>
-
-      <div class="edit-fields">
-        <div class="edit-group">
-          <label>Email Address (search in index.html)</label>
-          <input type="text" value="swaminidinkartayade@gmail.com" id="ref-email" readonly/>
-        </div>
-        <div class="edit-group">
-          <label>Phone / WhatsApp Number (search for: 91XXXXXXXXXX)</label>
-          <input type="text" value="91XXXXXXXXXX — Replace with your actual number" id="ref-phone" readonly/>
-        </div>
-        <div class="edit-group">
-          <label>WhatsApp Booking Link (search for: wa.me)</label>
-          <input type="text" value="https://wa.me/91XXXXXXXXXX — Replace XXXXXXXXXX" id="ref-wa" readonly/>
-        </div>
-        <div class="edit-group">
-          <label>YouTube Channel</label>
-          <input type="text" value="Add your YouTube channel URL in footer if needed" id="ref-yt" readonly/>
-        </div>
-        <div class="edit-group">
-          <label>Instagram</label>
-          <input type="text" value="Add your Instagram URL in footer if needed" id="ref-insta" readonly/>
-        </div>
-      </div>
-
-      <div class="adm-section-title">Admin Password</div>
-      <div class="adm-info">
-        To change the admin password, open <strong>admin.html</strong> on GitHub, find the line
-        <span style="font-family:monospace; color:var(--gold); font-size:0.85rem;">const ADMIN_PASSWORD = 'swaradhya2025'</span>
-        in the script at the bottom, and replace <span style="font-family:monospace; color:var(--gold); font-size:0.85rem;">swaradhya2025</span>
-        with your new password.
-      </div>
-    </div>
-
-    <!-- ── TAB: CHECKLIST ── -->
-    <div id="tab-checklist" class="tab-panel">
-      <div class="adm-section-title">Go-Live Checklist</div>
-      <div class="adm-info">Complete all items before sharing your website link publicly.</div>
-
-      <div class="adm-steps">
-        <div class="adm-step">
-          <div class="step-num" style="color:var(--green-l)">✓</div>
-          <div>
-            <div class="step-title">Replace phone number</div>
-            <div class="step-body">In index.html, replace all instances of <span class="step-code">91XXXXXXXXXX</span> with your actual number.</div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num" style="color:var(--green-l)">✓</div>
-          <div>
-            <div class="step-title">Replace email address</div>
-            <div class="step-body">Search for <span class="step-code">swaminidinkartayade@gmail.com</span> and replace with your actual email.</div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num" style="color:var(--green-l)">✓</div>
-          <div>
-            <div class="step-title">Upload all images</div>
-            <div class="step-body">Upload all 11 image files listed in the Images tab to your GitHub <span class="step-code">images/</span> folder.</div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num" style="color:var(--green-l)">✓</div>
-          <div>
-            <div class="step-title">Test booking form</div>
-            <div class="step-body">Open your website → fill in the booking form → click Send Enquiry. Confirm the WhatsApp message appears correctly.</div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num" style="color:var(--green-l)">✓</div>
-          <div>
-            <div class="step-title">Check on mobile phone</div>
-            <div class="step-body">Open your site on your phone. Check that all text, images, and buttons look correct on a small screen.</div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num" style="color:var(--green-l)">✓</div>
-          <div>
-            <div class="step-title">Change admin password</div>
-            <div class="step-body">In admin.html, change <span class="step-code">swaradhya2025</span> to a personal password only you know.</div>
-          </div>
-        </div>
-        <div class="adm-step">
-          <div class="step-num" style="color:var(--green-l)">✓</div>
-          <div>
-            <div class="step-title">(Optional) Connect custom domain</div>
-            <div class="step-body">If you have a domain like <span class="step-code">swaradhya.com</span>, connect it in Vercel Dashboard → Project → Domains. Follow Vercel's 3-step guide.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div><!-- /adm-main -->
-</div><!-- /admin-panel -->
+  </div>
+</div>
 
 <script>
-  const ADMIN_PASSWORD = 'swaradhya2025';
+const PW = 'swaradhya2025'; // Change this after going live
 
-  // Check session
-  if (sessionStorage.getItem('adm_auth') === '1') showAdmin();
+// ── IMAGE SLOTS ──
+const SLOTS = [
+  {key:'s01', label:'Hero Background',        file:'images/01-hero-bg.jpg',         where:'Full-screen background behind the main title on the opening screen',       best:'Wide landscape — stage, concert hall, or atmospheric performance. Dark/moody lighting works best.', size:'1920×1080'},
+  {key:'s02', label:'Dinkar — Portrait',       file:'images/02-dinkar-portrait.jpg',  where:'Dinkar\'s profile card in the About section',                              best:'Dinkar performing, composing, or in a creative moment. Face clearly visible.', size:'800×600 or square'},
+  {key:'s03', label:'Swamini — Portrait',      file:'images/03-swamini-portrait.jpg', where:'Swamini\'s profile card in the About section',                             best:'Swamini singing, at the mic, or performing. Face clearly visible.', size:'800×600 or square'},
+  {key:'s04', label:'Together — Both',         file:'images/04-together.jpg',         where:'Below the two profile cards — the "Together" block',                       best:'Dinkar & Swamini together on stage, at an event, or at the studio.', size:'1200×500 landscape'},
+  {key:'s05', label:'World Record Moment',     file:'images/05-record-moment.jpg',    where:'NOT currently on the main site (saved for future use)',                    best:'Photo from the 401-hour record — performing or receiving the certificate.', size:'1200×600 landscape'},
+  {key:'s06', label:'Swaradhya Studio',        file:'images/06-studio.jpg',           where:'Faint background behind the Studio section',                               best:'Inside the studio — recording session, karaoke, or equipment. Even a dim photo works since it\'s used as a subtle background.', size:'1200×800'},
+  {key:'s07', label:'Gallery Photo 1 — Main',  file:'images/07-gallery-main.jpg',     where:'LARGEST gallery image — spans 2 rows on desktop',                         best:'Your single best live performance photo. This is the most prominent gallery image.', size:'600×560 portrait preferred'},
+  {key:'s08', label:'Gallery Photo 2',         file:'images/08-gallery-2.jpg',        where:'Gallery — second slot',                                                    best:'Stage moment, audience energy, or a key performance highlight.', size:'600×280 landscape'},
+  {key:'s09', label:'Gallery Photo 3',         file:'images/09-gallery-3.jpg',        where:'Gallery — third slot',                                                     best:'Studio session, karaoke event, or behind-the-scenes.', size:'600×280 landscape'},
+  {key:'s10', label:'Gallery Photo 4',         file:'images/10-gallery-4.jpg',        where:'Gallery — fourth slot',                                                    best:'Community event, social program, or charity concert.', size:'600×280 landscape'},
+  {key:'s11', label:'Gallery Photo 5',         file:'images/11-gallery-5.jpg',        where:'Gallery — fifth slot',                                                     best:'World record event, award ceremony, or large crowd photo.', size:'600×280 landscape'},
+];
 
-  function doLogin() {
-    const val = document.getElementById('pw-input').value;
-    if (val === ADMIN_PASSWORD) {
-      sessionStorage.setItem('adm_auth', '1');
-      showAdmin();
-    } else {
-      document.getElementById('login-err').style.display = 'block';
-      document.getElementById('pw-input').value = '';
-      document.getElementById('pw-input').focus();
-    }
-  }
+// ── AUTH ──
+if(sessionStorage.getItem('adm')===PW) showPanel();
+function doLogin(){
+  const v=document.getElementById('pw').value;
+  if(v===PW){sessionStorage.setItem('adm',PW);showPanel()}
+  else{document.getElementById('lerr').style.display='block';document.getElementById('pw').value='';document.getElementById('pw').focus()}
+}
+function showPanel(){
+  document.getElementById('login').style.display='none';
+  document.getElementById('panel').style.display='block';
+  init();
+}
+function doLogout(){sessionStorage.removeItem('adm');location.reload()}
 
-  function showAdmin() {
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('admin-panel').style.display = 'block';
-  }
+// ── TABS ──
+function showTab(name,btn){
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tp-'+name).classList.add('on');
+  btn.classList.add('on');
+}
 
-  function doLogout() {
-    sessionStorage.removeItem('adm_auth');
-    location.reload();
-  }
+// ── INIT ──
+function init(){buildSlots();buildTable();loadSettings();checkConn()}
 
-  function showTab(name, btn) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.adm-tab').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    btn.classList.add('active');
-  }
+function checkConn(){
+  const u=localStorage.getItem('gh_u'),r=localStorage.getItem('gh_r'),t=localStorage.getItem('gh_t');
+  const dot=document.getElementById('cdot'),txt=document.getElementById('ctext');
+  if(u&&r&&t){dot.className='cdot ok';txt.textContent='Connected: '+u+'/'+r}
+  else{dot.className='cdot err';txt.textContent='Not connected — go to Settings tab to connect'}
+}
+
+// ── BUILD SLOTS ──
+function buildSlots(){
+  document.getElementById('sgrid').innerHTML=SLOTS.map(s=>`
+    <div class="slot" id="slot-${s.key}">
+      <div class="sprev" id="prev-${s.key}"><div class="noimg">No photo yet</div></div>
+      <div class="shead">
+        <div class="sfn">${s.label}</div>
+        <div class="sdesc">${s.best}</div>
+        <div class="ssize">Recommended: ${s.size}</div>
+      </div>
+      <div class="dz" id="dz-${s.key}"
+        ondragover="evO(event,'${s.key}')"
+        ondragleave="evL('${s.key}')"
+        ondrop="evD(event,'${s.key}','${s.file}')">
+        <input type="file" accept="image/*" onchange="upload(event,'${s.key}','${s.file}')"/>
+        <span class="dz-ic">📷</span>
+        <div class="dz-t">Tap to choose · or drag photo here</div>
+      </div>
+      <div class="prog"><div class="pf" id="pf-${s.key}"></div></div>
+      <div class="sstat" id="ss-${s.key}"><div class="sdot"></div><span>Ready to upload</span></div>
+    </div>`).join('');
+}
+
+// ── BUILD IMAGE TABLE ──
+function buildTable(){
+  document.getElementById('imgTable').innerHTML=SLOTS.map((s,i)=>`
+    <tr style="border-bottom:1px solid var(--bs)">
+      <td style="padding:.7rem 1rem;color:var(--text3)">${i+1}</td>
+      <td style="padding:.7rem 1rem;font-family:monospace;font-size:.82rem;color:var(--gold)">${s.file.replace('images/','')}</td>
+      <td style="padding:.7rem 1rem;color:var(--text2)">${s.where}</td>
+      <td style="padding:.7rem 1rem;color:var(--text3);font-style:italic">${s.size}</td>
+    </tr>`).join('');
+}
+
+// ── DRAG/DROP ──
+function evO(e,k){e.preventDefault();document.getElementById('dz-'+k).classList.add('drag')}
+function evL(k){document.getElementById('dz-'+k).classList.remove('drag')}
+function evD(e,k,f){e.preventDefault();evL(k);const file=e.dataTransfer.files[0];if(file&&file.type.startsWith('image/'))uploadFile(file,k,f)}
+function upload(e,k,f){const file=e.target.files[0];if(file)uploadFile(file,k,f)}
+
+// ── GITHUB UPLOAD ──
+async function uploadFile(file,key,path){
+  const u=localStorage.getItem('gh_u'),r=localStorage.getItem('gh_r'),t=localStorage.getItem('gh_t');
+  if(!u||!r||!t){setStat(key,'error','⚠ Not connected — go to Settings first');return}
+  setStat(key,'uploading','Uploading...');setProg(key,20);
+  // show preview immediately
+  document.getElementById('prev-'+key).innerHTML='<img src="'+URL.createObjectURL(file)+'" alt="preview"/>';
+  // read as base64
+  const b64=await new Promise(res=>{const rd=new FileReader();rd.onload=()=>res(rd.result.split(',')[1]);rd.readAsDataURL(file)});
+  setProg(key,50);
+  // check if file already exists (need SHA to update)
+  let sha=null;
+  try{
+    const ck=await fetch(`https://api.github.com/repos/${u}/${r}/contents/${path}`,{headers:{'Authorization':'token '+t}});
+    if(ck.ok){const d=await ck.json();sha=d.sha}
+  }catch(e){}
+  setProg(key,70);
+  // upload
+  const body={message:`Upload photo: ${path}`,content:b64};
+  if(sha)body.sha=sha;
+  try{
+    const res=await fetch(`https://api.github.com/repos/${u}/${r}/contents/${path}`,{
+      method:'PUT',
+      headers:{'Authorization':'token '+t,'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    });
+    setProg(key,100);
+    if(res.ok){setStat(key,'done','✓ Uploaded — website updates in ~60 seconds')}
+    else{const err=await res.json();setStat(key,'error','Error: '+(err.message||'Upload failed. Check your token has repo access.'))}
+  }catch(e){setStat(key,'error','Upload failed — check your internet connection')}
+  setTimeout(()=>setProg(key,0),4000);
+}
+function setStat(k,type,msg){const el=document.getElementById('ss-'+k);el.className='sstat '+type;el.innerHTML='<div class="sdot"></div><span>'+msg+'</span>'}
+function setProg(k,p){const el=document.getElementById('pf-'+k);if(el)el.style.width=p+'%'}
+
+// ── SAVE GITHUB ──
+async function saveGH(){
+  const u=document.getElementById('gh-u').value.trim();
+  const r=document.getElementById('gh-r').value.trim();
+  const t=document.getElementById('gh-t').value.trim();
+  if(!u||!r||!t){alert('Please fill in all three fields.');return}
+  localStorage.setItem('gh_u',u);localStorage.setItem('gh_r',r);localStorage.setItem('gh_t',t);
+  try{
+    const res=await fetch(`https://api.github.com/repos/${u}/${r}`,{headers:{'Authorization':'token '+t}});
+    const sv=document.getElementById('gh-sv');
+    if(res.ok){sv.textContent='✓ Connected successfully!';sv.style.display='inline';setTimeout(()=>sv.style.display='none',4000);checkConn()}
+    else{alert('Connection failed. Check your GitHub username, repository name, and that the token has "repo" access.')}
+  }catch(e){alert('Network error. Please try again.')}
+}
+
+// ── SAVE & LOAD SETTINGS ──
+function saveSettings(){
+  const ph=document.getElementById('s-ph').value.trim();
+  const em=document.getElementById('s-em').value.trim();
+  const yt=document.getElementById('s-yt').value.trim();
+  if(ph)localStorage.setItem('ds_phone',ph);
+  if(em)localStorage.setItem('ds_email',em);
+  if(yt)localStorage.setItem('ds_youtube',yt);
+  const sv=document.getElementById('set-sv');
+  sv.style.display='inline';setTimeout(()=>sv.style.display='none',3000);
+}
+function loadSettings(){
+  const ph=localStorage.getItem('ds_phone'),em=localStorage.getItem('ds_email'),yt=localStorage.getItem('ds_youtube');
+  const u=localStorage.getItem('gh_u'),r=localStorage.getItem('gh_r'),t=localStorage.getItem('gh_t');
+  if(ph)document.getElementById('s-ph').value=ph;
+  if(em)document.getElementById('s-em').value=em;
+  if(yt)document.getElementById('s-yt').value=yt;
+  if(u)document.getElementById('gh-u').value=u;
+  if(r)document.getElementById('gh-r').value=r;
+  if(t)document.getElementById('gh-t').value='•'.repeat(20);
+}
 </script>
 </body>
 </html>
