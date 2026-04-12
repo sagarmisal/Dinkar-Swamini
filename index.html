@@ -8,7 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg1:#080604;--bg2:#0d0a07;--bg3:#141009;--bg4:#1b150a;--gold:#d4a840;--gold-l:#f0c860;--gold-d:#9a7430;--text:#f2e6cc;--text2:#d0a858;--text3:#8a6a38;--border:rgba(212,168,64,.22);--bs:rgba(212,168,64,.09)}
+:root{
+  --bg1:#080604;--bg2:#0d0a07;--bg3:#141009;--bg4:#1b150a;
+  --gold:#d4a840;--gold-l:#f0c860;--gold-d:#9a7430;
+  --text:#f2e6cc;--text2:#d0a858;--text3:#8a6a38;
+  --border:rgba(212,168,64,.22);--bs:rgba(212,168,64,.09);
+}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg1);color:var(--text);font-family:'EB Garamond',Georgia,serif;font-size:20px;line-height:1.8;overflow-x:hidden}
@@ -19,38 +24,17 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;o
 .sec-h{font-family:'Cinzel',serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:.06em;color:var(--text);text-align:center;line-height:1.15;margin-bottom:3.5rem}
 .wave{width:100%;overflow:hidden;line-height:0;padding:.3rem 0}.wave svg{width:100%;height:20px}
 
-/* LANGUAGE SWITCHER — prominent pill toggle */
-.lang-sw{
-  display:flex;align-items:center;
-  background:rgba(8,6,4,.7);
-  border:1.5px solid var(--gold-d);
-  border-radius:40px;
-  overflow:hidden;
-  padding:3px;
-  gap:2px;
-}
-.lang-btn{
-  font-family:'Cinzel',serif;font-size:.62rem;
-  letter-spacing:.14em;text-transform:uppercase;
-  padding:.45rem 1.1rem;
-  cursor:pointer;background:none;border:none;
-  color:var(--text2);
-  border-radius:40px;
-  transition:background .25s,color .25s,box-shadow .25s;
-  white-space:nowrap;
-}
-.lang-btn.active{
-  background:var(--gold);
-  color:var(--bg1);
-  box-shadow:0 0 12px rgba(212,168,64,.4);
-}
+/* ── LANGUAGE SWITCHER — pill toggle ── */
+.lang-sw{display:flex;align-items:center;background:rgba(8,6,4,.7);border:1.5px solid var(--gold-d);border-radius:40px;overflow:hidden;padding:3px;gap:2px}
+.lang-btn{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:.45rem 1.1rem;cursor:pointer;background:none;border:none;color:var(--text2);border-radius:40px;transition:background .25s,color .25s,box-shadow .25s;white-space:nowrap}
+.lang-btn.active{background:var(--gold);color:var(--bg1);box-shadow:0 0 12px rgba(212,168,64,.4)}
 .lang-btn:not(.active):hover{color:var(--gold)}
 
-/* FLOAT */
+/* ── FLOAT BOOK ── */
 #fb{position:fixed;bottom:2rem;right:2rem;z-index:7000;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bg1);background:var(--gold);padding:.88rem 1.8rem;text-decoration:none;box-shadow:0 4px 28px rgba(212,168,64,.45);transition:background .3s,transform .2s,opacity .3s;opacity:0;pointer-events:none}
 #fb.show{opacity:1;pointer-events:auto}#fb:hover{background:var(--gold-l);transform:translateY(-2px)}
 
-/* NAV */
+/* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:6000;padding:.9rem 2.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
 nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:blur(8px)}
 .nlogo{font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);text-decoration:none;letter-spacing:.08em;white-space:nowrap}
@@ -67,7 +51,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .mob a{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text);text-decoration:none}
 .mob a:hover{color:var(--gold)}
 
-/* HERO */
+/* ── HERO ── */
 #hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden}
 .hbg{position:absolute;inset:0;background:url('images/01-hero-bg.jpg') center/cover no-repeat;opacity:.15;z-index:0}
 #hero::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,rgba(8,6,4,.9) 72%)}
@@ -88,7 +72,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .sth{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold-d),transparent);animation:pT 2s ease infinite}
 @keyframes pT{0%,100%{height:44px;opacity:1}50%{height:24px;opacity:.25}}
 
-/* STORY */
+/* ── STORY ── */
 #story{padding:8rem 2rem;background:var(--bg2)}
 .story-inner{max-width:820px;margin:0 auto;text-align:center}
 .story-p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.35rem,2.9vw,2.05rem);line-height:1.85;color:var(--text)}
@@ -97,7 +81,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .sdiv::before,.sdiv::after{content:'';flex:1;max-width:80px;height:1px;background:linear-gradient(to right,transparent,var(--gold-d))}
 .sdiv::after{background:linear-gradient(to left,transparent,var(--gold-d))}
 
-/* PROGRAMMES */
+/* ── PROGRAMMES ── */
 #programmes{padding:8rem 2rem;background:var(--bg1)}
 .prog-intro{max-width:720px;margin:0 auto 4rem;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,2.3vw,1.45rem);color:var(--text2);line-height:1.85}
 .prog-tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:3rem}
@@ -118,7 +102,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .ps-text strong{font-style:normal;color:var(--text)}
 .ps-btns{display:flex;gap:1rem;flex-wrap:wrap;flex-shrink:0}
 
-/* HOW TO BOOK */
+/* ── HOW TO BOOK ── */
 #howtobook{padding:8rem 2rem;background:var(--bg2)}
 .htb-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bs)}
 .htb-step{padding:2.8rem 2.5rem;border-right:1px solid var(--bs);text-align:center;transition:background .3s}
@@ -127,7 +111,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .htb-t{font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:.7rem}
 .htb-d{font-family:'EB Garamond',serif;font-size:.98rem;color:var(--text2);line-height:1.65}
 
-/* IDENTITY */
+/* ── IDENTITY ── */
 #identity{padding:8rem 2rem;background:var(--bg1)}
 .idgrid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
 .idc{background:var(--bg3);border:1px solid var(--bs);position:relative;transition:border-color .4s,transform .4s}
@@ -151,7 +135,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .togimg{width:100%;height:210px;background:var(--bg2);border-top:1px solid var(--bs);margin-top:2rem;position:relative;overflow:hidden}
 .togimg img{width:100%;height:100%;object-fit:cover}
 
-/* SWARADHYA */
+/* ── SWARADHYA ── */
 #swaradhya{padding:8rem 2rem;background:var(--bg2);position:relative;overflow:hidden;text-align:center}
 .stbg{position:absolute;inset:0;background:url('images/06-studio.jpg') center/cover no-repeat;opacity:.08}
 .bans{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:75%;opacity:.05;pointer-events:none}
@@ -161,7 +145,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .stt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.25rem,2.8vw,1.8rem);line-height:2;color:var(--text2)}
 .stt em{font-style:normal;color:var(--gold-l)}
 
-/* YOU DESERVE A PLATFORM */
+/* ── PLATFORM ── */
 #platform{padding:9rem 2rem 10rem;background:var(--bg1);text-align:center;position:relative;overflow:hidden}
 #platform::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(212,168,64,.013) 0,transparent 1px,transparent 54px),repeating-linear-gradient(90deg,rgba(212,168,64,.013) 0,transparent 1px,transparent 54px)}
 #platform::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(ellipse,rgba(122,20,20,.12) 0%,transparent 70%);pointer-events:none}
@@ -176,12 +160,12 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .pp-t{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:.5rem}
 .pp-d{font-family:'EB Garamond',serif;font-size:.98rem;color:var(--text2);line-height:1.65}
 .p-quote{max-width:780px;margin:0 auto;padding:3rem;border:1px solid var(--border);background:var(--bg3);position:relative}
-.p-quote::before{content:'"';position:absolute;top:-.5rem;left:2.5rem;font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--gold-d);line-height:1;background:var(--bg3);padding:0 .5rem}
+.p-quote::before{content:'\201C';position:absolute;top:-.5rem;left:2.5rem;font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--gold-d);line-height:1;background:var(--bg3);padding:0 .5rem}
 .p-quote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.15rem,2.5vw,1.55rem);color:var(--text2);line-height:1.85}
 .p-quote strong{color:var(--gold-l);font-style:normal}
 .p-quote-attr{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin-top:1.5rem}
 
-/* IMPACT */
+/* ── IMPACT ── */
 #impact{padding:8rem 2rem;background:var(--bg3)}
 .istats{max-width:1100px;margin:0 auto 4.5rem;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bs)}
 .ist{padding:2.8rem 2rem;text-align:center;border-right:1px solid var(--bs)}.ist:last-child{border-right:none}
@@ -193,7 +177,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .igem{color:var(--gold);font-size:.85rem;margin-top:.3rem;flex-shrink:0}
 .itext{font-family:'EB Garamond',serif;font-size:1.02rem;color:var(--text2);line-height:1.65}
 
-/* GALLERY */
+/* ── GALLERY ── */
 #gallery{padding:8rem 2rem;background:var(--bg1)}
 .galgrid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:280px 280px;gap:4px}
 .gi:first-child{grid-row:span 2}.gi{position:relative;overflow:hidden;background:var(--bg3)}
@@ -208,7 +192,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .ytplay:hover{background:var(--gold-l)}
 .ytlbl{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--text2)}
 
-/* BOOKING */
+/* ── BOOKING ── */
 #booking{padding:8rem 2rem;background:var(--bg2);position:relative;overflow:hidden}
 #booking::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(ellipse,rgba(122,20,20,.1) 0%,transparent 70%);pointer-events:none}
 .bki{max-width:820px;margin:0 auto;position:relative;z-index:1}
@@ -230,7 +214,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 .bcval{font-family:'EB Garamond',serif;font-size:1.02rem;color:var(--text2)}
 .bcval a{color:var(--gold-d);text-decoration:none;transition:color .3s}.bcval a:hover{color:var(--gold)}
 
-/* FOOTER */
+/* ── FOOTER ── */
 footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(--bs);text-align:center}
 .fstaff{width:100%;max-width:360px;margin:0 auto 2.5rem;position:relative;height:22px}
 .flines{display:flex;flex-direction:column;gap:4px;padding:2px 0}.flines span{display:block;height:1px;background:linear-gradient(to right,transparent,var(--gold-d),transparent)}
@@ -241,22 +225,24 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
 .ftag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.02rem;color:var(--text3)}
 .fcopy{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.14em;color:var(--text3);margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--bs)}
 
-/* BUTTONS */
+/* ── BUTTONS ── */
 .btn-p{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bg1);background:var(--gold);padding:1.05rem 2.8rem;text-decoration:none;border:none;cursor:pointer;display:inline-block;transition:background .3s,transform .2s,box-shadow .3s}
 .btn-p:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,168,64,.32)}
 .btn-s{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);background:transparent;padding:1.05rem 2.8rem;text-decoration:none;border:1px solid var(--gold-d);display:inline-block;transition:border-color .3s,color .3s,transform .2s}
 .btn-s:hover{border-color:var(--gold);color:var(--gold-l);transform:translateY(-2px)}
+
+/* image placeholder */
 .iph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;color:var(--text3)}
 .iph-f{font-size:.82rem;font-style:italic}
 
-/* SCROLL REVEAL */
+/* scroll reveal */
 .rev{opacity:0;transform:translateY(20px);transition:opacity .85s ease,transform .85s ease}
 .rev.in{opacity:1;transform:none}
 .r1{transition-delay:.1s}.r2{transition-delay:.2s}.r3{transition-delay:.3s}.r4{transition-delay:.4s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-/* RESPONSIVE */
+/* ── RESPONSIVE ── */
 @media(max-width:960px){
   nav{padding:.9rem 1.5rem}.nlinks,.ncta{display:none}.ham{display:flex}
   .nright .lang-sw{display:none}
@@ -277,6 +263,7 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
 
 <a href="#booking" id="fb" data-en="♩ Book Now" data-mr="♩ बुक करा">♩ Book Now</a>
 
+<!-- NAV -->
 <nav id="nav">
   <a href="#hero" class="nlogo">Dinkar &amp; Swamini</a>
   <ul class="nlinks">
@@ -288,13 +275,15 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
   </ul>
   <div class="nright">
     <div class="lang-sw" id="langSw">
-      <button class="lang-btn active" onclick="setLang('en',this)">EN</button>
-      <button class="lang-btn"        onclick="setLang('mr',this)">मराठी</button>
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn"        onclick="setLang('mr')">मराठी</button>
     </div>
     <a href="#booking" class="ncta" data-en="Book Now" data-mr="बुक करा">Book Now</a>
     <button class="ham" id="hamBtn" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
+
+<!-- MOBILE MENU -->
 <div class="mob" id="mob">
   <a href="#programmes" onclick="cm()" data-en="Book a Programme" data-mr="कार्यक्रम बुक करा">Book a Programme</a>
   <a href="#identity"   onclick="cm()" data-en="About"   data-mr="आमच्याबद्दल">About</a>
@@ -303,12 +292,12 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
   <a href="#platform"   onclick="cm()" data-en="Artists" data-mr="कलाकार">Artists</a>
   <a href="#booking"    onclick="cm()" style="color:var(--gold)" data-en="Book Now" data-mr="बुक करा">Book Now</a>
   <div class="lang-sw" style="margin-top:.5rem">
-    <button class="lang-btn active" onclick="setLang('en',this);cm()">EN</button>
-    <button class="lang-btn"        onclick="setLang('mr',this);cm()">मराठी</button>
+    <button class="lang-btn active" onclick="setLang('en');cm()">EN</button>
+    <button class="lang-btn"        onclick="setLang('mr');cm()">मराठी</button>
   </div>
 </div>
 
-<!-- HERO -->
+<!-- ═══ HERO ═══ -->
 <section id="hero">
   <div class="hbg"></div>
   <svg class="tnp tnp-l" viewBox="0 0 60 200" fill="none"><ellipse cx="30" cy="170" rx="22" ry="20" fill="rgba(212,168,64,.06)" stroke="rgba(212,168,64,.2)" stroke-width=".6"/><rect x="26" y="55" width="8" height="118" rx="4" fill="rgba(212,168,64,.04)" stroke="rgba(212,168,64,.15)" stroke-width=".5"/><ellipse cx="30" cy="48" rx="14" ry="13" fill="rgba(212,168,64,.06)" stroke="rgba(212,168,64,.2)" stroke-width=".6"/><circle cx="18" cy="36" r="3.5" fill="rgba(212,168,64,.12)"/><circle cx="42" cy="36" r="3.5" fill="rgba(212,168,64,.12)"/><line x1="27" y1="30" x2="27" y2="170" stroke="rgba(212,168,64,.22)" stroke-width=".5"/><line x1="30" y1="30" x2="30" y2="170" stroke="rgba(212,168,64,.22)" stroke-width=".5"/><line x1="33" y1="30" x2="33" y2="170" stroke="rgba(212,168,64,.22)" stroke-width=".5"/></svg>
@@ -329,67 +318,84 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
 
 <div class="wave"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0,10 Q100,2 200,10 Q300,18 400,10 Q500,2 600,10 Q700,18 800,10 Q900,2 1000,10 Q1100,18 1200,10" fill="none" stroke="rgba(212,168,64,.22)" stroke-width="1.2"/></svg></div>
 
-<!-- STORY -->
+<!-- ═══ STORY ═══ -->
 <section id="story">
   <div class="story-inner">
     <div class="sec-lbl rev" data-en="The Story" data-mr="कहाणी">The Story</div>
     <p class="story-p rev r1" data-en="In a country where music is not merely art — it is <strong>prayer, resistance, and memory</strong> — there are two voices that chose to sing not for fame, but for <strong>truth</strong>." data-mr="ज्या देशात संगीत ही केवळ कला नाही — ती <strong>प्रार्थना आहे, प्रतिकार आहे, स्मृती आहे</strong> — तिथे दोन स्वर असे आहेत ज्यांनी प्रसिद्धीसाठी नव्हे, <strong>सत्यासाठी</strong> गायले.">In a country where music is not merely art — it is <strong>prayer, resistance, and memory</strong> — there are two voices that chose to sing not for fame, but for <strong>truth</strong>.</p>
-    <p class="story-p rev r2" style="margin-top:2rem" data-en="He came from the <strong>adivasi villages of Vidarbha</strong>, carrying songs before anyone knew his name. She learned music not in a classroom — but through a <strong>radio, in silence, before dawn</strong>." data-mr="तो विदर्भाच्या <strong>आदिवासी पाड्यांमधून</strong> आला. तिने संगीत <strong>पहाटेच्या रेडिओवर, शांततेत</strong> शिकले.">He came from the <strong>adivasi villages of Vidarbha</strong>, carrying songs before anyone knew his name. She learned music not in a classroom — but through a <strong>radio, in silence, before dawn</strong>.</p>
+    <p class="story-p rev r2" style="margin-top:2rem" data-en="He came from the <strong>adivasi villages of Vidarbha</strong>, carrying songs before anyone knew his name. She learned music not in a classroom — but through a <strong>radio, in silence, before dawn</strong>." data-mr="तो विदर्भाच्या <strong>आदिवासी पाड्यांमधून</strong> आला — शहराला त्याचे नाव कळण्यापूर्वीच गाणी घेऊन. तिने संगीत <strong>पहाटेच्या रेडिओवर, शांततेत</strong> शिकले.">He came from the <strong>adivasi villages of Vidarbha</strong>, carrying songs before anyone knew his name. She learned music not in a classroom — but through a <strong>radio, in silence, before dawn</strong>.</p>
     <p class="story-p rev r3" style="margin-top:2rem" data-en="Together, they built <strong>platforms for those who had none</strong>. They sang in prisons. They healed with music. In an age of artificial everything, they kept <strong>human music alive</strong>." data-mr="एकत्र आल्यावर त्यांनी <strong>ज्यांना व्यासपीठ नव्हते त्यांच्यासाठी व्यासपीठ उभे केले</strong>. तुरुंगात गायले. संगीताने उपचार केले. AI च्या युगात <strong>मानवी संगीत जिवंत</strong> ठेवत आहेत.">Together, they built <strong>platforms for those who had none</strong>. They sang in prisons. They healed with music. In an age of artificial everything, they kept <strong>human music alive</strong>.</p>
   </div>
 </section>
 
 <div class="wave" style="transform:scaleY(-1)"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0,10 Q100,2 200,10 Q300,18 400,10 Q500,2 600,10 Q700,18 800,10 Q900,2 1000,10 Q1100,18 1200,10" fill="none" stroke="rgba(212,168,64,.22)" stroke-width="1.2"/></svg></div>
 
-<!-- PROGRAMMES -->
+<!-- ═══ PROGRAMMES ═══ -->
 <section id="programmes">
   <div class="sec-lbl rev" data-en="Programmes &amp; Services" data-mr="कार्यक्रम व सेवा">Programmes &amp; Services</div>
   <h2 class="sec-h rev r1" data-en="What Would You Like to Book?" data-mr="तुम्हाला कोणता कार्यक्रम बुक करायचा आहे?">What Would You Like to Book?</h2>
-  <p class="prog-intro rev r2" data-en="From intimate acoustic evenings to large orchestral events — select a category below, explore what we offer, and book directly." data-mr="जवळच्या acoustic संध्याकाळपासून मोठ्या orchestra कार्यक्रमापर्यंत — खाली कॅटेगरी निवडा, काय उपलब्ध आहे ते पहा, आणि लगेच बुक करा.">From intimate acoustic evenings to large orchestral events — select a category below, explore what we offer, and book directly.</p>
+  <p class="prog-intro rev r2" data-en="From intimate acoustic evenings to large orchestral events — select a category, explore what we offer, and book directly." data-mr="जवळच्या acoustic संध्याकाळपासून मोठ्या orchestra कार्यक्रमापर्यंत — खाली कॅटेगरी निवडा, काय उपलब्ध आहे ते पहा, आणि लगेच बुक करा.">From intimate acoustic evenings to large orchestral events — select a category, explore what we offer, and book directly.</p>
+
   <div class="prog-tabs rev">
-    <button class="ptab on" onclick="filterProgs('all',this)" data-en="All"              data-mr="सर्व">All</button>
-    <button class="ptab" onclick="filterProgs('live',this)"     data-en="Live Performances"   data-mr="संगीत कार्यक्रम">Live Performances</button>
-    <button class="ptab" onclick="filterProgs('cultural',this)" data-en="Cultural &amp; Social" data-mr="सांस्कृतिक व सामाजिक">Cultural &amp; Social</button>
-    <button class="ptab" onclick="filterProgs('creation',this)" data-en="Music Creation"      data-mr="संगीत निर्मिती">Music Creation</button>
-    <button class="ptab" onclick="filterProgs('voice',this)"    data-en="Voice &amp; Media"   data-mr="आवाज व माध्यम">Voice &amp; Media</button>
-    <button class="ptab" onclick="filterProgs('platform',this)" data-en="Artist Platforms"    data-mr="कलाकार प्लॅटफॉर्म">Artist Platforms</button>
+    <button class="ptab on" onclick="filterProgs('all',this)"     data-en="All"                  data-mr="सर्व">All</button>
+    <button class="ptab"    onclick="filterProgs('live',this)"    data-en="Live Performances"    data-mr="संगीत कार्यक्रम">Live Performances</button>
+    <button class="ptab"    onclick="filterProgs('cultural',this)"data-en="Cultural &amp; Social" data-mr="सांस्कृतिक व सामाजिक">Cultural &amp; Social</button>
+    <button class="ptab"    onclick="filterProgs('creation',this)"data-en="Music Creation"       data-mr="संगीत निर्मिती">Music Creation</button>
+    <button class="ptab"    onclick="filterProgs('voice',this)"   data-en="Voice &amp; Media"    data-mr="आवाज व माध्यम">Voice &amp; Media</button>
+    <button class="ptab"    onclick="filterProgs('platform',this)"data-en="Artist Platforms"     data-mr="कलाकार प्लॅटफॉर्म">Artist Platforms</button>
   </div>
+
   <div class="prog-grid" id="progGrid">
-    <div class="pcard visible" data-cat="live"><div class="pc-icon">♩</div><div class="pc-cat" data-en="Live Performance" data-mr="संगीत कार्यक्रम">Live Performance</div><div class="pc-title" data-en="Live Orchestra Show" data-mr="ऑर्केस्ट्रा शो">Live Orchestra Show</div><div class="pc-desc" data-en="Full live orchestra with vocals, instruments, and sound system. Ideal for large events, festivals, and open-air stages. We handle everything from setlist to sound." data-mr="गायन, वाद्य आणि sound system सह पूर्ण live orchestra. मोठ्या events, उत्सव आणि open-air stage साठी ideal.">Full live orchestra with vocals, instruments, and sound system. Ideal for large events, festivals, and open-air stages. We handle everything from setlist to sound.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
-    <div class="pcard visible" data-cat="live"><div class="pc-icon">♪</div><div class="pc-cat" data-en="Live Performance" data-mr="संगीत कार्यक्रम">Live Performance</div><div class="pc-title" data-en="Unplugged / Acoustic Evening" data-mr="Unplugged / Acoustic संध्याकाळ">Unplugged / Acoustic Evening</div><div class="pc-desc" data-en="Intimate, stripped-back performance — vocals and minimal instruments. Perfect for private gatherings, corporate dinners, and indoor cultural evenings." data-mr="जवळून, कमी वाद्यांसह — गायन आणि minimal instruments. खाजगी कार्यक्रम, corporate dinners आणि indoor evenings साठी perfect.">Intimate performance — vocals and minimal instruments. Perfect for private gatherings, corporate dinners, and indoor cultural evenings.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
-    <div class="pcard visible" data-cat="cultural"><div class="pc-icon">☀</div><div class="pc-cat" data-en="Cultural Programme" data-mr="सांस्कृतिक कार्यक्रम">Cultural Programme</div><div class="pc-title" data-en="Diwali Prabhat / Sandhya Sangeet" data-mr="दिवाळी प्रभात / संध्या संगीत">Diwali Prabhat / Sandhya Sangeet</div><div class="pc-desc" data-en="Traditional dawn or evening music programme — devotional, classical, and seasonal repertoire. Signature programme for housing societies, temples, and organisations." data-mr="पारंपारिक पहाट किंवा संध्याकाळचा संगीत कार्यक्रम — भक्ती, शास्त्रीय आणि seasonal repertoire. housing societies, मंदिरे आणि संस्थांसाठी.">Traditional dawn or evening music programme — devotional, classical, and seasonal repertoire. Signature programme for housing societies, temples, and organisations.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
-    <div class="pcard visible" data-cat="cultural"><div class="pc-icon">🎖</div><div class="pc-cat" data-en="Cultural Programme" data-mr="सांस्कृतिक कार्यक्रम">Cultural Programme</div><div class="pc-title" data-en="Deshbhakti / Patriotic Programme" data-mr="देशभक्ती कार्यक्रम">Deshbhakti / Patriotic Programme</div><div class="pc-desc" data-en="Specially curated programmes for Independence Day, Republic Day, Shivjayanti, Phule-Ambedkar events, and government celebrations." data-mr="स्वातंत्र्यदिन, प्रजासत्ताकदिन, शिवजयंती, फुले-आंबेडकर जयंती, शासकीय कार्यक्रमांसाठी खास repertoire.">Specially curated programmes for Independence Day, Republic Day, Shivjayanti, Phule-Ambedkar events, and government celebrations.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
-    <div class="pcard visible" data-cat="live"><div class="pc-icon">♡</div><div class="pc-cat" data-en="Live Performance" data-mr="संगीत कार्यक्रम">Live Performance</div><div class="pc-title" data-en="Wedding &amp; Personal Occasions" data-mr="लग्न व खाजगी कार्यक्रम">Wedding &amp; Personal Occasions</div><div class="pc-desc" data-en="Live music for weddings, sangeet ceremonies, anniversaries, and milestone celebrations. Customised to your preferred songs, mood, and occasion." data-mr="लग्न, sangeet, वाढदिवस, आणि विशेष प्रसंगांसाठी live music. तुमच्या आवडीच्या गाण्यांनुसार customised.">Live music for weddings, sangeet ceremonies, anniversaries, and milestone celebrations. Customised to your songs, mood, and occasion.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
-    <div class="pcard visible" data-cat="cultural"><div class="pc-icon">♫</div><div class="pc-cat" data-en="Cultural Programme" data-mr="सांस्कृतिक कार्यक्रम">Cultural Programme</div><div class="pc-title" data-en="Sangeet Spardha / Reality Show" data-mr="संगीत स्पर्धा / Reality Show">Sangeet Spardha / Reality Show</div><div class="pc-desc" data-en="End-to-end organisation of music competitions and reality shows — judging, anchoring, event management for schools, colleges, and cultural bodies." data-mr="संगीत स्पर्धा आणि reality show चे संपूर्ण आयोजन — judging, anchoring, event management शाळा व महाविद्यालयांसाठी.">End-to-end organisation of music competitions and reality shows — judging, anchoring, and event management.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
-    <div class="pcard visible" data-cat="creation"><div class="pc-icon">♬</div><div class="pc-cat" data-en="Music Creation" data-mr="संगीत निर्मिती">Music Creation</div><div class="pc-title" data-en="Original Song &amp; Album Production" data-mr="मूळ गाणे व Album निर्मिती">Original Song &amp; Album Production</div><div class="pc-desc" data-en="Compose and record original songs — social awareness, devotional, cultural, or personal albums. Full studio production at Swaradhya, Amravati." data-mr="मूळ गाण्यांची रचना आणि रेकॉर्डिंग — सामाजिक, भक्ती, सांस्कृतिक किंवा वैयक्तिक अल्बम. स्वराध्या येथे पूर्ण studio production.">Compose and record original songs — social, devotional, cultural, or personal albums. Full studio production at Swaradhya, Amravati.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
-    <div class="pcard visible" data-cat="creation"><div class="pc-icon">✍</div><div class="pc-cat" data-en="Music Creation" data-mr="संगीत निर्मिती">Music Creation</div><div class="pc-title" data-en="Anthem &amp; Theme Song" data-mr="Anthem व Theme Song">Anthem &amp; Theme Song</div><div class="pc-desc" data-en="Custom anthem songs for organisations, movements, schools, political campaigns, and social causes. We write, compose, and record to your brief." data-mr="संस्था, चळवळी, शाळा, राजकीय आणि सामाजिक कार्यांसाठी custom anthem. आम्ही लिहितो, रचना करतो आणि रेकॉर्ड करतो.">Custom anthem songs for organisations, movements, schools, and social causes. We write, compose, and record to your brief.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
-    <div class="pcard visible" data-cat="voice"><div class="pc-icon">🎙</div><div class="pc-cat" data-en="Voice &amp; Media" data-mr="आवाज व माध्यम">Voice &amp; Media</div><div class="pc-title" data-en="Playback Singing &amp; Voice Over" data-mr="Playback Singing व Voice Over">Playback Singing &amp; Voice Over</div><div class="pc-desc" data-en="Professional playback singing for films and recordings. Voice over for advertisements, radio, explainer videos, and audio productions in Marathi and Hindi." data-mr="चित्रपट आणि recordings साठी professional playback. जाहिराती, radio, Marathi-Hindi audio productions साठी voice over.">Professional playback singing for films and recordings. Voice over for advertisements, radio, and audio productions in Marathi and Hindi.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+    <div class="pcard visible" data-cat="live"><div class="pc-icon">♩</div><div class="pc-cat" data-en="Live Performance" data-mr="संगीत कार्यक्रम">Live Performance</div><div class="pc-title" data-en="Live Orchestra Show" data-mr="ऑर्केस्ट्रा शो">Live Orchestra Show</div><div class="pc-desc" data-en="Full live orchestra with vocals, instruments, and sound system. Ideal for large events, festivals, and open-air stages. We handle everything from setlist to sound." data-mr="गायन, वाद्य आणि sound system सह पूर्ण live orchestra. मोठ्या events, उत्सव आणि open-air stage साठी ideal. setlist पासून sound पर्यंत सर्व आमच्याकडून.">Full live orchestra with vocals, instruments, and sound system. Ideal for large events, festivals, and open-air stages. We handle everything from setlist to sound.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
+    <div class="pcard visible" data-cat="live"><div class="pc-icon">♪</div><div class="pc-cat" data-en="Live Performance" data-mr="संगीत कार्यक्रम">Live Performance</div><div class="pc-title" data-en="Unplugged / Acoustic Evening" data-mr="Unplugged / Acoustic संध्याकाळ">Unplugged / Acoustic Evening</div><div class="pc-desc" data-en="Intimate, stripped-back performance — vocals and minimal instruments. Perfect for private gatherings, corporate dinners, and indoor cultural evenings." data-mr="कमी वाद्यांसह — गायन आणि minimal instruments. खाजगी कार्यक्रम, corporate dinners आणि indoor evenings साठी perfect.">Intimate performance — vocals and minimal instruments. Perfect for private gatherings, corporate dinners, and indoor cultural evenings.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
+    <div class="pcard visible" data-cat="cultural"><div class="pc-icon">☀</div><div class="pc-cat" data-en="Cultural Programme" data-mr="सांस्कृतिक कार्यक्रम">Cultural Programme</div><div class="pc-title" data-en="Diwali Prabhat / Sandhya Sangeet" data-mr="दिवाळी प्रभात / संध्या संगीत">Diwali Prabhat / Sandhya Sangeet</div><div class="pc-desc" data-en="Traditional dawn or evening music programme — devotional, classical, and seasonal repertoire. A signature programme for housing societies, temples, and organisations." data-mr="पारंपारिक पहाट किंवा संध्याकाळचा संगीत कार्यक्रम — भक्ती, शास्त्रीय आणि seasonal repertoire. housing societies, मंदिरे आणि संस्थांसाठी.">Traditional dawn or evening music programme — devotional, classical, and seasonal repertoire. Signature for housing societies, temples, and organisations.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
+    <div class="pcard visible" data-cat="cultural"><div class="pc-icon">🎖</div><div class="pc-cat" data-en="Cultural Programme" data-mr="सांस्कृतिक कार्यक्रम">Cultural Programme</div><div class="pc-title" data-en="Deshbhakti / Patriotic Programme" data-mr="देशभक्ती कार्यक्रम">Deshbhakti / Patriotic Programme</div><div class="pc-desc" data-en="Specially curated programmes for Independence Day, Republic Day, Shivjayanti, Phule-Ambedkar events, and government celebrations." data-mr="स्वातंत्र्यदिन, प्रजासत्ताकदिन, शिवजयंती, फुले-आंबेडकर जयंती आणि शासकीय कार्यक्रमांसाठी खास repertoire.">Specially curated programmes for Independence Day, Republic Day, Shivjayanti, Phule-Ambedkar events, and government celebrations.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
+    <div class="pcard visible" data-cat="live"><div class="pc-icon">♡</div><div class="pc-cat" data-en="Live Performance" data-mr="संगीत कार्यक्रम">Live Performance</div><div class="pc-title" data-en="Wedding &amp; Personal Occasions" data-mr="लग्न व खाजगी कार्यक्रम">Wedding &amp; Personal Occasions</div><div class="pc-desc" data-en="Live music for weddings, sangeet ceremonies, anniversaries, and milestone celebrations. Customised to your preferred songs, mood, and occasion." data-mr="लग्न, sangeet, वाढदिवस आणि विशेष प्रसंगांसाठी live music. तुमच्या आवडीच्या गाण्यांनुसार customised.">Live music for weddings, sangeet ceremonies, anniversaries, and milestone celebrations. Customised to your songs, mood, and occasion.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
+    <div class="pcard visible" data-cat="cultural"><div class="pc-icon">♫</div><div class="pc-cat" data-en="Cultural Programme" data-mr="सांस्कृतिक कार्यक्रम">Cultural Programme</div><div class="pc-title" data-en="Sangeet Spardha / Reality Show" data-mr="संगीत स्पर्धा / Reality Show">Sangeet Spardha / Reality Show</div><div class="pc-desc" data-en="End-to-end organisation of music competitions and reality shows — judging, anchoring, and event management for schools, colleges, and cultural bodies." data-mr="संगीत स्पर्धा आणि reality show चे संपूर्ण आयोजन — judging, anchoring, event management शाळा, महाविद्यालये आणि संस्थांसाठी.">End-to-end organisation of music competitions and reality shows — judging, anchoring, and event management.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
+    <div class="pcard visible" data-cat="creation"><div class="pc-icon">♬</div><div class="pc-cat" data-en="Music Creation" data-mr="संगीत निर्मिती">Music Creation</div><div class="pc-title" data-en="Original Song &amp; Album Production" data-mr="मूळ गाणे व Album निर्मिती">Original Song &amp; Album Production</div><div class="pc-desc" data-en="Compose and record original songs — social, devotional, cultural, or personal albums. Full studio production at Swaradhya, Amravati." data-mr="मूळ गाण्यांची रचना आणि रेकॉर्डिंग — सामाजिक, भक्ती, सांस्कृतिक किंवा वैयक्तिक अल्बम. स्वराध्या येथे पूर्ण studio production.">Compose and record original songs — social, devotional, cultural, or personal albums. Full studio production at Swaradhya, Amravati.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
+    <div class="pcard visible" data-cat="creation"><div class="pc-icon">✍</div><div class="pc-cat" data-en="Music Creation" data-mr="संगीत निर्मिती">Music Creation</div><div class="pc-title" data-en="Anthem &amp; Theme Song" data-mr="Anthem व Theme Song">Anthem &amp; Theme Song</div><div class="pc-desc" data-en="Custom anthem songs for organisations, movements, schools, and social causes. We write, compose, and record to your brief." data-mr="संस्था, चळवळी, शाळा आणि सामाजिक कार्यांसाठी custom anthem. आम्ही लिहितो, रचना करतो आणि रेकॉर्ड करतो.">Custom anthem songs for organisations, movements, schools, and social causes. We write, compose, and record to your brief.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
+    <div class="pcard visible" data-cat="voice"><div class="pc-icon">🎙</div><div class="pc-cat" data-en="Voice &amp; Media" data-mr="आवाज व माध्यम">Voice &amp; Media</div><div class="pc-title" data-en="Playback Singing &amp; Voice Over" data-mr="Playback Singing व Voice Over">Playback Singing &amp; Voice Over</div><div class="pc-desc" data-en="Professional playback singing for films and recordings. Voice over for advertisements, radio, and audio productions in Marathi and Hindi." data-mr="चित्रपट आणि recordings साठी professional playback. जाहिराती, radio, Marathi-Hindi audio productions साठी voice over.">Professional playback singing for films and recordings. Voice over for advertisements, radio, and audio productions in Marathi and Hindi.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
     <div class="pcard visible" data-cat="voice"><div class="pc-icon">📻</div><div class="pc-cat" data-en="Voice &amp; Media" data-mr="आवाज व माध्यम">Voice &amp; Media</div><div class="pc-title" data-en="Show Hosting &amp; Anchoring" data-mr="Show Hosting व Anchoring">Show Hosting &amp; Anchoring</div><div class="pc-desc" data-en="Experienced hosts and anchors for music events, award ceremonies, cultural programmes, and corporate functions. Bilingual — Marathi and Hindi." data-mr="संगीत कार्यक्रम, award ceremonies, सांस्कृतिक कार्यक्रम आणि corporate functions साठी अनुभवी host. Marathi आणि Hindi.">Experienced hosts and anchors for music events, award ceremonies, cultural programmes, and corporate functions. Bilingual — Marathi and Hindi.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
-    <div class="pcard visible" data-cat="platform"><div class="pc-icon">🎤</div><div class="pc-cat" data-en="Artist Platform" data-mr="कलाकार प्लॅटफॉर्म">Artist Platform</div><div class="pc-title" data-en="Karaoke &amp; Open Mic Events" data-mr="Karaoke व Open Mic Events">Karaoke &amp; Open Mic Events</div><div class="pc-desc" data-en="Host a karaoke or open mic event for corporates, colleges, housing societies, or private groups. We provide system, backing tracks, hosting, and audience energy." data-mr="corporate, college, housing society किंवा खाजगी group साठी karaoke किंवा open mic event. system, backing tracks, hosting — सर्व आमच्याकडून.">Host a karaoke or open mic event for corporates, colleges, or housing societies. We provide system, backing tracks, hosting, and audience energy.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
+    <div class="pcard visible" data-cat="platform"><div class="pc-icon">🎤</div><div class="pc-cat" data-en="Artist Platform" data-mr="कलाकार प्लॅटफॉर्म">Artist Platform</div><div class="pc-title" data-en="Karaoke &amp; Open Mic Events" data-mr="Karaoke व Open Mic Events">Karaoke &amp; Open Mic Events</div><div class="pc-desc" data-en="Host a karaoke or open mic event for corporates, colleges, or housing societies. We provide system, backing tracks, hosting, and audience energy." data-mr="corporate, college, housing society किंवा खाजगी group साठी karaoke किंवा open mic event. system, backing tracks, hosting — सर्व आमच्याकडून.">Host a karaoke or open mic event for corporates, colleges, or housing societies. We provide system, backing tracks, hosting, and audience energy.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
+
     <div class="pcard visible" data-cat="cultural"><div class="pc-icon">❤</div><div class="pc-cat" data-en="Social &amp; Welfare" data-mr="सामाजिक व कल्याण">Social &amp; Welfare</div><div class="pc-title" data-en="Music Therapy &amp; Social Programmes" data-mr="संगीत थेरपी व सामाजिक कार्यक्रम">Music Therapy &amp; Social Programmes</div><div class="pc-desc" data-en="Therapeutic music sessions for special needs students and institutions. Also: awareness concerts and fundraising events for NGOs and social causes." data-mr="विशेष गरजा असलेले विद्यार्थी आणि संस्थांसाठी संगीत थेरपी. NGO आणि सामाजिक कारणांसाठी awareness concerts आणि fundraising events.">Therapeutic music sessions for special needs students and institutions. Also: awareness concerts and fundraising events for NGOs and social causes.</div><a href="#booking" class="pc-book" data-en="Book This" data-mr="बुक करा">Book This</a></div>
   </div>
+
   <div class="prog-strip rev">
     <div class="ps-text" data-en="Don't see exactly what you need? <strong>Tell us your event</strong> and we will build a programme around it." data-mr="तुम्हाला हवे ते दिसत नाही? <strong>तुमचा कार्यक्रम सांगा</strong> — आम्ही त्यानुसार programme तयार करतो.">Don't see exactly what you need? <strong>Tell us your event</strong> and we will build a programme around it.</div>
-    <div class="ps-btns"><a href="#booking" class="btn-p" data-en="Book a Programme" data-mr="कार्यक्रम बुक करा">Book a Programme</a><a href="#booking" class="btn-s" data-en="Send a Query" data-mr="चौकशी करा">Send a Query</a></div>
+    <div class="ps-btns">
+      <a href="#booking" class="btn-p" data-en="Book a Programme" data-mr="कार्यक्रम बुक करा">Book a Programme</a>
+      <a href="#booking" class="btn-s" data-en="Send a Query"     data-mr="चौकशी करा">Send a Query</a>
+    </div>
   </div>
 </section>
 
 <div class="wave"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0,10 Q100,2 200,10 Q300,18 400,10 Q500,2 600,10 Q700,18 800,10 Q900,2 1000,10 Q1100,18 1200,10" fill="none" stroke="rgba(212,168,64,.22)" stroke-width="1.2"/></svg></div>
 
-<!-- HOW TO BOOK -->
+<!-- ═══ HOW TO BOOK ═══ -->
 <section id="howtobook">
   <div class="sec-lbl rev" data-en="How to Book" data-mr="कसे बुक करायचे">How to Book</div>
   <h2 class="sec-h rev r1" data-en="Simple. Direct. Three Steps." data-mr="सोपे. सरळ. तीन पाऊले.">Simple. Direct. Three Steps.</h2>
   <div class="htb-grid rev r2">
     <div class="htb-step"><span class="htb-n">01</span><div class="htb-t" data-en="Choose Your Programme" data-mr="कार्यक्रम निवडा">Choose Your Programme</div><div class="htb-d" data-en="Browse the programmes above. Click 'Book This' on any card — or scroll to the booking form below." data-mr="वरील कार्यक्रम पहा. कोणत्याही card वर 'बुक करा' क्लिक करा — किंवा booking form कडे जा.">Browse the programmes above. Click 'Book This' on any card — or scroll to the booking form below.</div></div>
-    <div class="htb-step"><span class="htb-n">02</span><div class="htb-t" data-en="Fill in the Details" data-mr="तपशील भरा">Fill in the Details</div><div class="htb-d" data-en="Tell us your name, event type, date, and location. Add any special requirements — preferred songs, audience size, or duration." data-mr="तुमचे नाव, कार्यक्रमाचा प्रकार, तारीख आणि ठिकाण सांगा. आवडत्या गाण्यांसह कोणतीही विशेष आवश्यकता नमूद करा.">Tell us your name, event type, date, and location. Add any special requirements — preferred songs, audience size, or duration.</div></div>
+    <div class="htb-step"><span class="htb-n">02</span><div class="htb-t" data-en="Fill in the Details" data-mr="तपशील भरा">Fill in the Details</div><div class="htb-d" data-en="Tell us your name, event type, date, and location. Add special requirements — preferred songs, audience size, or duration." data-mr="तुमचे नाव, कार्यक्रमाचा प्रकार, तारीख आणि ठिकाण सांगा. आवडत्या गाण्यांसह कोणतीही विशेष आवश्यकता नमूद करा.">Tell us your name, event type, date, and location. Add special requirements — preferred songs, audience size, or duration.</div></div>
     <div class="htb-step"><span class="htb-n">03</span><div class="htb-t" data-en="We Confirm &amp; Plan" data-mr="आम्ही confirm करतो">We Confirm &amp; Plan</div><div class="htb-d" data-en="We respond within 24 hours via WhatsApp or call. We confirm availability and plan your event together." data-mr="आम्ही 24 तासांत WhatsApp किंवा call द्वारे उत्तर देतो. उपलब्धता confirm करतो आणि एकत्र plan करतो.">We respond within 24 hours via WhatsApp or call. We confirm availability and plan your event together.</div></div>
   </div>
 </section>
 
 <div class="wave" style="transform:scaleY(-1)"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0,10 Q100,2 200,10 Q300,18 400,10 Q500,2 600,10 Q700,18 800,10 Q900,2 1000,10 Q1100,18 1200,10" fill="none" stroke="rgba(212,168,64,.22)" stroke-width="1.2"/></svg></div>
 
-<!-- IDENTITY -->
+<!-- ═══ IDENTITY ═══ -->
 <section id="identity">
   <div class="sec-lbl rev" data-en="Who We Are" data-mr="आम्ही कोण आहोत">Who We Are</div>
   <h2 class="sec-h rev r1" data-en="Two Artists. One Journey." data-mr="दोन कलाकार. एक प्रवास.">Two Artists. One Journey.</h2>
@@ -401,7 +407,7 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
         <div class="idrole" data-en="Lyricist · Composer · Performer · Photographer" data-mr="गीतकार · संगीतकार · कलाकार · छायाचित्रकार">Lyricist · Composer · Performer · Photographer</div>
         <h3 class="idname">Dinkar</h3>
         <div class="idname-sub" data-en="Founder, Swaradhya Studio" data-mr="संस्थापक, स्वराध्या स्टुडिओ">Founder, Swaradhya Studio</div>
-        <p class="idstory rom" data-en="From the adivasi villages of Vidarbha to the stages of Amravati — a calling, not a career. He wrote songs for social movements before he wrote them for himself. Patriotic albums, Shivjayanti tributes, Phule-Ambedkar compositions, flood relief fundraisers — always at the centre of community." data-mr="विदर्भाच्या आदिवासी पाड्यांमधून अमरावतीच्या रंगमंचापर्यंत — हे व्यवसाय नाही, हे व्रत आहे. सामाजिक चळवळींची गाणी, देशभक्तीचे अल्बम, Phule-Ambedkar रचना — नेहमी समाजाच्या केंद्रस्थानी.">From the adivasi villages of Vidarbha to the stages of Amravati — a calling, not a career. He wrote songs for social movements before he wrote them for himself.</p>
+        <p class="idstory rom" data-en="From the adivasi villages of Vidarbha to the stages of Amravati — a calling, not a career. He wrote songs for social movements before he wrote them for himself. Patriotic albums, Shivjayanti tributes, Phule-Ambedkar compositions, flood relief fundraisers — always at the centre of community." data-mr="विदर्भाच्या आदिवासी पाड्यांमधून अमरावतीच्या रंगमंचापर्यंत — हे व्यवसाय नाही, हे व्रत आहे. सामाजिक चळवळींची गाणी, देशभक्तीचे अल्बम — नेहमी समाजाच्या केंद्रस्थानी.">From the adivasi villages of Vidarbha to the stages of Amravati — a calling, not a career. He wrote songs for social movements before he wrote them for himself.</p>
         <div class="idtags"><span class="idtag" data-en="Lyricist" data-mr="गीतकार">Lyricist</span><span class="idtag" data-en="Composer" data-mr="संगीतकार">Composer</span><span class="idtag" data-en="Photographer" data-mr="छायाचित्रकार">Photographer</span><span class="idtag" data-en="Event Organiser" data-mr="Event आयोजक">Event Organiser</span><span class="idtag" data-en="Album Artist" data-mr="Album Artist">Album Artist</span></div>
       </div>
     </div>
@@ -425,7 +431,7 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
 
 <div class="wave"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0,10 Q100,2 200,10 Q300,18 400,10 Q500,2 600,10 Q700,18 800,10 Q900,2 1000,10 Q1100,18 1200,10" fill="none" stroke="rgba(212,168,64,.22)" stroke-width="1.2"/></svg></div>
 
-<!-- SWARADHYA -->
+<!-- ═══ SWARADHYA ═══ -->
 <section id="swaradhya">
   <div class="stbg"></div>
   <svg class="bans" viewBox="0 0 800 40" fill="none"><rect x="0" y="17" width="800" height="6" rx="3" fill="rgba(212,168,64,.04)" stroke="rgba(212,168,64,.06)" stroke-width=".5"/><circle cx="80" cy="20" r="5" fill="rgba(212,168,64,.06)"/><circle cx="160" cy="20" r="4" fill="rgba(212,168,64,.06)"/><circle cx="240" cy="20" r="4" fill="rgba(212,168,64,.06)"/><circle cx="320" cy="20" r="4" fill="rgba(212,168,64,.06)"/><circle cx="400" cy="20" r="4" fill="rgba(212,168,64,.06)"/><circle cx="480" cy="20" r="4" fill="rgba(212,168,64,.06)"/><circle cx="560" cy="20" r="4" fill="rgba(212,168,64,.06)"/><ellipse cx="790" cy="20" rx="8" ry="5" fill="rgba(212,168,64,.06)" stroke="rgba(212,168,64,.1)" stroke-width=".5"/></svg>
@@ -440,7 +446,7 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
 
 <div class="wave" style="transform:scaleY(-1)"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0,10 Q100,2 200,10 Q300,18 400,10 Q500,2 600,10 Q700,18 800,10 Q900,2 1000,10 Q1100,18 1200,10" fill="none" stroke="rgba(212,168,64,.22)" stroke-width="1.2"/></svg></div>
 
-<!-- YOU DESERVE A PLATFORM -->
+<!-- ═══ YOU DESERVE A PLATFORM ═══ -->
 <section id="platform">
   <div class="pi">
     <div class="sec-lbl rev" data-en="For Every Artist" data-mr="प्रत्येक कलाकारासाठी">For Every Artist</div>
@@ -448,8 +454,8 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
     <p class="p-sub rev r2" data-en="We know what it feels like to have something to give — and no stage to give it on. That is exactly why we built Swaradhya. And that is exactly why we keep building." data-mr="प्रतिभा असताना, आवाज असताना — रंगमंच नसणे काय वाटते हे आम्हाला माहित आहे. म्हणूनच आम्ही स्वराध्या बांधली. आणि म्हणूनच आम्ही अजूनही बांधत आहोत.">We know what it feels like to have something to give — and no stage to give it on. That is exactly why we built Swaradhya. And that is exactly why we keep building.</p>
     <div class="p-pillars rev r3">
       <div class="pp"><span class="pp-ic">♩</span><div class="pp-t" data-en="Perform" data-mr="सादर करा">Perform</div><div class="pp-d" data-en="Open mic sessions, karaoke events, and competition platforms — stages where new voices perform without fear of judgment." data-mr="Open mic, karaoke events आणि स्पर्धा — जिथे नवीन आवाज निर्भयपणे सादर करू शकतात.">Open mic sessions, karaoke events, and competition platforms — stages where new voices perform without fear of judgment.</div></div>
-      <div class="pp"><span class="pp-ic">♫</span><div class="pp-t" data-en="Collaborate" data-mr="सहयोग करा">Collaborate</div><div class="pp-d" data-en="Work with us on original productions, social albums, and community music projects that reach real audiences and create real impact." data-mr="आमच्यासोबत मूळ productions, सामाजिक albums आणि community music projects वर काम करा.">Work with us on original productions, social albums, and community music projects that reach real audiences.</div></div>
-      <div class="pp"><span class="pp-ic">♬</span><div class="pp-t" data-en="Grow" data-mr="वाढा">Grow</div><div class="pp-d" data-en="Learn from live performance experience, direct feedback, and a community of artists who understand what it means to build from nothing." data-mr="प्रत्यक्ष कार्यक्रमाचा अनुभव, feedback आणि शून्यातून उभारणाऱ्या कलाकारांच्या समुदायातून शिका.">Learn from live performance experience, direct feedback, and a community of artists who understand building from nothing.</div></div>
+      <div class="pp"><span class="pp-ic">♫</span><div class="pp-t" data-en="Collaborate" data-mr="सहयोग करा">Collaborate</div><div class="pp-d" data-en="Work with us on original productions, social albums, and community music projects that reach real audiences." data-mr="आमच्यासोबत मूळ productions, सामाजिक albums आणि community music projects वर काम करा.">Work with us on original productions, social albums, and community music projects that reach real audiences.</div></div>
+      <div class="pp"><span class="pp-ic">♬</span><div class="pp-t" data-en="Grow" data-mr="वाढा">Grow</div><div class="pp-d" data-en="Learn from live performance experience, direct feedback, and a community of artists who understand building from nothing." data-mr="प्रत्यक्ष कार्यक्रमाचा अनुभव, feedback आणि शून्यातून उभारणाऱ्या कलाकारांच्या समुदायातून शिका.">Learn from live performance experience, direct feedback, and a community of artists who understand building from nothing.</div></div>
     </div>
     <div class="p-quote rev r4">
       <p data-en="We didn't have a stage when we started. We had music and we had stubbornness. Swaradhya is what happens when those two things refuse to quit." data-mr="सुरुवातीला आमच्याकडे व्यासपीठ नव्हते. आमच्याकडे संगीत होते आणि जिद्द होती. स्वराध्या म्हणजे या दोन गोष्टी हार न मानल्याचा परिणाम.">We didn't have a stage when we started. We had music and we had stubbornness. Swaradhya is what happens when those two things refuse to quit.</p>
@@ -461,15 +467,15 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
 
 <div class="wave"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0,10 Q100,2 200,10 Q300,18 400,10 Q500,2 600,10 Q700,18 800,10 Q900,2 1000,10 Q1100,18 1200,10" fill="none" stroke="rgba(212,168,64,.22)" stroke-width="1.2"/></svg></div>
 
-<!-- IMPACT -->
+<!-- ═══ IMPACT ═══ -->
 <section id="impact">
   <div class="sec-lbl rev" data-en="Our Impact" data-mr="आमचे योगदान">Our Impact</div>
   <h2 class="sec-h rev r1" data-en="18 Years. 5,200 Programmes. One Constant — Music." data-mr="१८ वर्षे. ५,२०० कार्यक्रम. एक संकल्प — संगीत.">18 Years. 5,200 Programmes. One Constant — Music.</h2>
   <div class="istats rev r2">
-    <div class="ist"><span class="inum" data-t="18" data-s="+">18+</span><span class="ilbl" data-en="Years Active" data-mr="वर्षे सेवेत">Years Active</span><span class="ilbl2" data-en="Continuous service" data-mr="सतत सेवा">Continuous service</span></div>
-    <div class="ist"><span class="inum" data-t="401" data-s="">401</span><span class="ilbl" data-en="Hours World Record" data-mr="तास विश्वविक्रम">Hours World Record</span><span class="ilbl2" data-en="Continuous singing" data-mr="सतत गायन">Continuous singing</span></div>
-    <div class="ist"><span class="inum" data-t="5200" data-s="+">5200+</span><span class="ilbl" data-en="Programmes Delivered" data-mr="कार्यक्रम सादर">Programmes Delivered</span><span class="ilbl2" data-en="Across Maharashtra" data-mr="महाराष्ट्रभर">Across Maharashtra</span></div>
-    <div class="ist"><span class="inum" data-t="9" data-s="K+">9K+</span><span class="ilbl" data-en="YouTube Subscribers" data-mr="यूट्यूब सदस्य">YouTube Subscribers</span><span class="ilbl2" data-en="And growing" data-mr="वाढत आहे">And growing</span></div>
+    <div class="ist"><span class="inum" data-t="18"   data-s="+">18+</span>  <span class="ilbl" data-en="Years Active"          data-mr="वर्षे सेवेत">Years Active</span>          <span class="ilbl2" data-en="Continuous service"   data-mr="सतत सेवा">Continuous service</span></div>
+    <div class="ist"><span class="inum" data-t="401"  data-s="">401</span>   <span class="ilbl" data-en="Hours World Record"     data-mr="तास विश्वविक्रम">Hours World Record</span>    <span class="ilbl2" data-en="Continuous singing"   data-mr="सतत गायन">Continuous singing</span></div>
+    <div class="ist"><span class="inum" data-t="5200" data-s="+">5200+</span><span class="ilbl" data-en="Programmes Delivered"   data-mr="कार्यक्रम सादर">Programmes Delivered</span>  <span class="ilbl2" data-en="Across Maharashtra"   data-mr="महाराष्ट्रभर">Across Maharashtra</span></div>
+    <div class="ist"><span class="inum" data-t="9"    data-s="K+">9K+</span> <span class="ilbl" data-en="YouTube Subscribers"    data-mr="यूट्यूब सदस्य">YouTube Subscribers</span>   <span class="ilbl2" data-en="And growing"          data-mr="वाढत आहे">And growing</span></div>
   </div>
   <div class="iitems rev r3">
     <div class="iitem"><span class="igem">♩</span><span class="itext" data-en="Music therapy for special needs children, psychiatric patients and institutions across Vidarbha" data-mr="विदर्भभर विशेष गरजा असलेली मुले, psychiatric patients आणि संस्थांसाठी संगीत थेरपी">Music therapy for special needs children, psychiatric patients and institutions across Vidarbha</span></div>
@@ -483,46 +489,92 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
 
 <div class="wave" style="transform:scaleY(-1)"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0,10 Q100,2 200,10 Q300,18 400,10 Q500,2 600,10 Q700,18 800,10 Q900,2 1000,10 Q1100,18 1200,10" fill="none" stroke="rgba(212,168,64,.22)" stroke-width="1.2"/></svg></div>
 
-<!-- GALLERY -->
+<!-- ═══ GALLERY ═══ -->
 <section id="gallery">
   <div class="sec-lbl rev" data-en="Gallery" data-mr="गॅलरी">Gallery</div>
   <h2 class="sec-h rev r1" data-en="Moments from the Journey" data-mr="प्रवासातील क्षण">Moments from the Journey</h2>
-  <div class="ytw rev" style="max-width:860px;margin:0 auto 3.5rem"><div class="ytph" id="ytph"><div class="ytplay" onclick="loadYT()">▶</div><div class="ytlbl" data-en="Watch a Performance" data-mr="कार्यक्रम पहा">Watch a Performance</div></div></div>
+  <div class="ytw rev" style="max-width:860px;margin:0 auto 3.5rem">
+    <div class="ytph" id="ytph">
+      <div class="ytplay" onclick="loadYT()">&#9654;</div>
+      <div class="ytlbl" data-en="Watch a Performance" data-mr="कार्यक्रम पहा">Watch a Performance</div>
+    </div>
+  </div>
   <div class="galgrid rev">
     <div class="gi"><img src="images/07-gallery-main.jpg" alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">07-gallery-main.jpg</div></div><div class="gcap" data-en="Live Performance" data-mr="संगीत कार्यक्रम">Live Performance</div></div>
-    <div class="gi"><img src="images/08-gallery-2.jpg" alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">08-gallery-2.jpg</div></div><div class="gcap" data-en="Stage Moment" data-mr="रंगमंचावरील क्षण">Stage Moment</div></div>
-    <div class="gi"><img src="images/09-gallery-3.jpg" alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">09-gallery-3.jpg</div></div><div class="gcap" data-en="Swaradhya Studio" data-mr="स्वराध्या स्टुडिओ">Swaradhya Studio</div></div>
-    <div class="gi"><img src="images/10-gallery-4.jpg" alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">10-gallery-4.jpg</div></div><div class="gcap" data-en="Community Event" data-mr="सामुदायिक कार्यक्रम">Community Event</div></div>
-    <div class="gi"><img src="images/11-gallery-5.jpg" alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">11-gallery-5.jpg</div></div><div class="gcap" data-en="World Record" data-mr="विश्वविक्रम">World Record</div></div>
+    <div class="gi"><img src="images/08-gallery-2.jpg"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">08-gallery-2.jpg</div></div><div class="gcap" data-en="Stage Moment"     data-mr="रंगमंचावरील क्षण">Stage Moment</div></div>
+    <div class="gi"><img src="images/09-gallery-3.jpg"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">09-gallery-3.jpg</div></div><div class="gcap" data-en="Swaradhya Studio" data-mr="स्वराध्या स्टुडिओ">Swaradhya Studio</div></div>
+    <div class="gi"><img src="images/10-gallery-4.jpg"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">10-gallery-4.jpg</div></div><div class="gcap" data-en="Community Event"  data-mr="सामुदायिक कार्यक्रम">Community Event</div></div>
+    <div class="gi"><img src="images/11-gallery-5.jpg"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">11-gallery-5.jpg</div></div><div class="gcap" data-en="World Record"     data-mr="विश्वविक्रम">World Record</div></div>
   </div>
 </section>
 
 <div class="wave"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0,10 Q100,2 200,10 Q300,18 400,10 Q500,2 600,10 Q700,18 800,10 Q900,2 1000,10 Q1100,18 1200,10" fill="none" stroke="rgba(212,168,64,.22)" stroke-width="1.2"/></svg></div>
 
-<!-- BOOKING -->
+<!-- ═══ BOOKING ═══ -->
 <section id="booking">
   <div class="bki">
     <div class="sec-lbl rev" data-en="Get in Touch" data-mr="संपर्क करा">Get in Touch</div>
     <h2 class="bkh rev r1" data-en="Book a Programme" data-mr="कार्यक्रम बुक करा">Book a Programme</h2>
     <p class="bkh-sub rom rev r2" data-en="Fill in your details and we'll respond within 24 hours." data-mr="तुमचे तपशील भरा — आम्ही २४ तासांत उत्तर देतो.">Fill in your details and we'll respond within 24 hours.</p>
     <div class="bkf rev r3">
-      <div class="frow"><div class="fg"><label for="fn" data-en="Your Name" data-mr="तुमचे नाव">Your Name</label><input type="text" id="fn" placeholder="Full name"/></div><div class="fg"><label for="fp" data-en="Phone / WhatsApp" data-mr="फोन / WhatsApp">Phone / WhatsApp</label><input type="tel" id="fp" placeholder="+91 XXXXXXXXXX"/></div></div>
-      <div class="frow"><div class="fg"><label for="fe" data-en="Email" data-mr="ईमेल">Email</label><input type="email" id="fe" placeholder="your@email.com"/></div><div class="fg"><label for="fev" data-en="Programme Type" data-mr="कार्यक्रमाचा प्रकार">Programme Type</label><select id="fev"><option value="" disabled selected>Select programme type</option><option>Live Orchestra Show</option><option>Unplugged / Acoustic Evening</option><option>Diwali Prabhat / Sandhya Sangeet</option><option>Deshbhakti / Patriotic Programme</option><option>Wedding / Personal Occasion</option><option>Sangeet Spardha / Reality Show</option><option>Original Song / Album Production</option><option>Anthem / Theme Song</option><option>Playback Singing / Voice Over</option><option>Show Hosting / Anchoring</option><option>Karaoke / Open Mic Event</option><option>Music Therapy / Social Programme</option><option>Other / Custom</option></select></div></div>
-      <div class="frow"><div class="fg"><label for="fd" data-en="Event Date" data-mr="कार्यक्रमाची तारीख">Event Date</label><input type="date" id="fd"/></div><div class="fg"><label for="fl" data-en="Location" data-mr="ठिकाण">Location</label><input type="text" id="fl" placeholder="City / Venue"/></div></div>
-      <div class="frow"><div class="fg frf"><label for="fm" data-en="Tell us about your event" data-mr="तुमच्या कार्यक्रमाबद्दल सांगा">Tell us about your event</label><textarea id="fm" placeholder="Audience size, preferred songs, special requirements..."></textarea></div></div>
+      <div class="frow">
+        <div class="fg"><label for="fn" data-en="Your Name"       data-mr="तुमचे नाव">Your Name</label><input type="text" id="fn" placeholder="Full name"/></div>
+        <div class="fg"><label for="fp" data-en="Phone / WhatsApp" data-mr="फोन / WhatsApp">Phone / WhatsApp</label><input type="tel" id="fp" placeholder="+91 XXXXXXXXXX"/></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label for="fe" data-en="Email" data-mr="ईमेल">Email</label><input type="email" id="fe" placeholder="your@email.com"/></div>
+        <div class="fg">
+          <label for="fev" data-en="Programme Type" data-mr="कार्यक्रमाचा प्रकार">Programme Type</label>
+          <select id="fev">
+            <option value="" disabled selected>Select programme type</option>
+            <option>Live Orchestra Show</option>
+            <option>Unplugged / Acoustic Evening</option>
+            <option>Diwali Prabhat / Sandhya Sangeet</option>
+            <option>Deshbhakti / Patriotic Programme</option>
+            <option>Wedding / Personal Occasion</option>
+            <option>Sangeet Spardha / Reality Show</option>
+            <option>Original Song / Album Production</option>
+            <option>Anthem / Theme Song</option>
+            <option>Playback Singing / Voice Over</option>
+            <option>Show Hosting / Anchoring</option>
+            <option>Karaoke / Open Mic Event</option>
+            <option>Music Therapy / Social Programme</option>
+            <option>Other / Custom</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label for="fd" data-en="Event Date" data-mr="कार्यक्रमाची तारीख">Event Date</label><input type="date" id="fd"/></div>
+        <div class="fg"><label for="fl" data-en="Location"   data-mr="ठिकाण">Location</label><input type="text" id="fl" placeholder="City / Venue"/></div>
+      </div>
+      <div class="frow">
+        <div class="fg frf"><label for="fm" data-en="Tell us about your event" data-mr="तुमच्या कार्यक्रमाबद्दल सांगा">Tell us about your event</label><textarea id="fm" placeholder="Audience size, preferred songs, special requirements..."></textarea></div>
+      </div>
       <div class="fsub"><button class="btn-p" onclick="submitBook()" data-en="Send Enquiry" data-mr="चौकशी पाठवा">Send Enquiry</button></div>
     </div>
     <div class="bkcons rev">
-      <div class="bcon"><span class="bcicon">✉</span><span class="bclbl" data-en="Email" data-mr="ईमेल">Email</span><span class="bcval"><a href="mailto:swaminis88@gmail.com" id="contact-email">swaminis88@gmail.com</a></span></div>
-      <div class="bcon"><span class="bcicon">☎</span><span class="bclbl" data-en="Phone / WhatsApp" data-mr="फोन / WhatsApp">Phone / WhatsApp · Dinkar</span><span class="bcval"><a href="tel:+919922855154" id="contact-phone">+91 99228 55154</a></span></div>
-      <div class="bcon"><span class="bcicon">◉</span><span class="bclbl" data-en="Based In" data-mr="स्थान">Based In</span><span class="bcval" data-en="Amravati, Maharashtra" data-mr="अमरावती, महाराष्ट्र">Amravati, Maharashtra</span></div>
+      <div class="bcon">
+        <span class="bcicon">&#9993;</span>
+        <span class="bclbl" data-en="Email" data-mr="ईमेल">Email</span>
+        <span class="bcval"><a href="mailto:swaminis88@gmail.com" id="contact-email">swaminis88@gmail.com</a></span>
+      </div>
+      <div class="bcon">
+        <span class="bcicon">&#9742;</span>
+        <span class="bclbl" data-en="Phone / WhatsApp · Dinkar" data-mr="फोन / WhatsApp · दिनकर">Phone / WhatsApp · Dinkar</span>
+        <span class="bcval"><a href="tel:+919922855154" id="contact-phone">+91 99228 55154</a></span>
+      </div>
+      <div class="bcon">
+        <span class="bcicon">&#9685;</span>
+        <span class="bclbl" data-en="Based In" data-mr="स्थान">Based In</span>
+        <span class="bcval" data-en="Amravati, Maharashtra" data-mr="अमरावती, महाराष्ट्र">Amravati, Maharashtra</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ═══ FOOTER ═══ -->
 <footer>
-  <div class="fstaff"><div class="flines"><span></span><span></span><span></span><span></span><span></span></div><div class="fclef">♩</div></div>
+  <div class="fstaff"><div class="flines"><span></span><span></span><span></span><span></span><span></span></div><div class="fclef">&#9833;</div></div>
   <div class="fname cin">Dinkar &amp; Swamini</div>
   <ul class="flinks">
     <li><a href="#programmes" data-en="Book a Programme" data-mr="कार्यक्रम बुक करा">Book a Programme</a></li>
@@ -534,46 +586,152 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
     <li><a href="admin.html" style="opacity:.3">Admin</a></li>
   </ul>
   <p class="ftag rom" data-en='"Keeping original music alive — one voice, one stage, one platform at a time."' data-mr='"मूळ संगीत जिवंत ठेवण्याचा प्रयत्न — एक स्वर, एक रंगमंच, एक व्यासपीठ."'>"Keeping original music alive — one voice, one stage, one platform at a time."</p>
-  <div class="fcopy">© 2025 Dinkar &amp; Swamini · Amravati, Maharashtra · Swaradhya Studio · All rights reserved</div>
+  <div class="fcopy">&#169; 2025 Dinkar &amp; Swamini &nbsp;&#183;&nbsp; Amravati, Maharashtra &nbsp;&#183;&nbsp; Swaradhya Studio &nbsp;&#183;&nbsp; All rights reserved</div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-let LANG='en';
-function setLang(lang){
-  LANG=lang;
-  document.querySelectorAll('.lang-btn').forEach(b=>{
-    b.classList.toggle('active',(lang==='en'&&b.textContent.trim()==='EN')||(lang==='mr'&&b.textContent.trim()==='मराठी'));
+<script>
+// ─── LANGUAGE SYSTEM ───
+let LANG = 'en';
+function setLang(lang) {
+  LANG = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    const isEN = b.textContent.trim() === 'EN';
+    b.classList.toggle('active', (lang === 'en' && isEN) || (lang === 'mr' && !isEN));
   });
-  document.querySelectorAll('[data-en]').forEach(el=>{
-    const val=el.getAttribute('data-'+lang);
-    if(val!==null){if(val.includes('<'))el.innerHTML=val;else el.textContent=val;}
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val !== null) {
+      if (val.includes('<')) el.innerHTML = val;
+      else el.textContent = val;
+    }
   });
-  localStorage.setItem('ds_lang',lang);
+  localStorage.setItem('ds_lang', lang);
 }
-// init
-window.addEventListener('DOMContentLoaded',()=>{
-  const saved=localStorage.getItem('ds_lang')||'en';
-  if(saved!=='en')setLang(saved);
-  applySettings();buildNotes();
+
+// ─── INIT ───
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('ds_lang') || 'en';
+  if (saved !== 'en') setLang(saved);
+  applySettings();
+  buildNotes();
 });
-// nav
-const nav=document.getElementById('nav'),fb=document.getElementById('fb');
-window.addEventListener('scroll',()=>{nav.classList.toggle('on',scrollY>50);fb.classList.toggle('show',scrollY>600)});
-document.getElementById('hamBtn').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
-function cm(){document.getElementById('mob').classList.remove('open')}
-// reveal
-const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ro.unobserve(x.target)}})},{threshold:.1});
-document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
-// counters
-const co=new IntersectionObserver(e=>{e.forEach(x=>{if(!x.isIntersecting)return;const el=x.target,t=+el.dataset.t,s=el.dataset.s||'';let c=0;const st=t/60;const ti=setInterval(()=>{c=Math.min(c+st,t);el.textContent=Math.floor(c)+s;if(c>=t)clearInterval(ti)},18);co.unobserve(el)})},{threshold:.5});
-document.querySelectorAll('.inum[data-t]').forEach(el=>co.observe(el));
-// notes
-function buildNotes(){const ns=['♩','♪','♫','♬'],nf=document.getElementById('nf');for(let i=0;i<14;i++){const el=document.createElement('div');el.className='mn';el.textContent=ns[i%4];el.style.cssText=`left:${Math.random()*88}%;top:${20+Math.random()*60}%;animation-duration:${9+Math.random()*12}s;animation-delay:${Math.random()*10}s;font-size:${.6+Math.random()*.7}rem;color:rgba(212,168,64,${.14+Math.random()*.18})`;nf.appendChild(el)}}
-// programme filter
-function filterProgs(cat,btn){document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.pcard').forEach(c=>{c.classList.toggle('visible',cat==='all'||c.dataset.cat===cat)})}
-// settings
-function applySettings(){const ph=localStorage.getItem('ds_phone')||'919922855154';const em=localStorage.getItem('ds_email')||'swaminis88@gmail.com';const ep=document.getElementById('contact-phone');if(ep){ep.textContent='+'+ph;ep.href='tel:+'+ph}const ee=document.getElementById('contact-email');if(ee){ee.textContent=em;ee.href='mailto:'+em}}
-// submit
-function submitBook(){const n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.trim(),t=document.getElementById('fev').value;if(!n||!p||!t){alert(LANG==='mr'?'कृपया नाव, फोन नंबर आणि कार्यक्रमाचा प्रकार भरा.':'Please fill in your name, phone number, and programme type.');return}const msg=encodeURIComponent('*New Booking — Dinkar & Swamini*\n\nName: '+n+'\nPhone: '+p+'\nEmail: '+(document.getElementById('fe').value||'—')+'\nProgramme: '+t+'\nDate: '+(document.getElementById('fd').value||'TBD')+'\nLocation: '+(document.getElementById('fl').value||'TBD')+'\n\nMessage: '+(document.getElementById('fm').value||'—'));const num=localStorage.getItem('ds_phone')||'919922855154';window.open('https://wa.me/'+num+'?text='+msg,'_blank')}
-// youtube
-function loadYT(){const vid=localStorage.getItem('ds_youtube')||'';if(!vid){alert(LANG==='mr'?'Admin → Settings मध्ये YouTube Video ID सेट करा.':'Please set your YouTube Video ID in Admin → Settings first.');return}const wrap=document.getElementById('ytph').parentElement;const iframe=document.createElement('iframe');iframe.src='https://www.youtube.co
+
+// ─── NAV ───
+const nav = document.getElementById('nav');
+const fb  = document.getElementById('fb');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('on', scrollY > 50);
+  fb.classList.toggle('show', scrollY > 600);
+});
+document.getElementById('hamBtn').addEventListener('click', () =>
+  document.getElementById('mob').classList.toggle('open'));
+function cm() { document.getElementById('mob').classList.remove('open'); }
+
+// ─── SCROLL REVEAL ───
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rev').forEach(el => ro.observe(el));
+
+// ─── COUNTER ANIMATION ───
+const co = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.t, suffix = el.dataset.s || '';
+    let cur = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur) + suffix;
+      if (cur >= target) clearInterval(timer);
+    }, 18);
+    co.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.inum[data-t]').forEach(el => co.observe(el));
+
+// ─── FLOATING NOTES ───
+function buildNotes() {
+  const notes = ['\u2669', '\u266A', '\u266B', '\u266C'];
+  const nf = document.getElementById('nf');
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('div');
+    el.className = 'mn';
+    el.textContent = notes[i % 4];
+    el.style.cssText =
+      'left:' + (Math.random() * 88) + '%;' +
+      'top:' + (20 + Math.random() * 60) + '%;' +
+      'animation-duration:' + (9 + Math.random() * 12) + 's;' +
+      'animation-delay:' + (Math.random() * 10) + 's;' +
+      'font-size:' + (0.6 + Math.random() * 0.7) + 'rem;' +
+      'color:rgba(212,168,64,' + (0.14 + Math.random() * 0.18) + ')';
+    nf.appendChild(el);
+  }
+}
+
+// ─── PROGRAMME FILTER ───
+function filterProgs(cat, btn) {
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pcard').forEach(c => {
+    c.classList.toggle('visible', cat === 'all' || c.dataset.cat === cat);
+  });
+}
+
+// ─── APPLY SAVED SETTINGS ───
+function applySettings() {
+  const ph = localStorage.getItem('ds_phone') || '919922855154';
+  const em = localStorage.getItem('ds_email') || 'swaminis88@gmail.com';
+  const ep = document.getElementById('contact-phone');
+  const ee = document.getElementById('contact-email');
+  if (ep) { ep.textContent = '+' + ph; ep.href = 'tel:+' + ph; }
+  if (ee) { ee.textContent = em;       ee.href = 'mailto:' + em; }
+}
+
+// ─── BOOKING SUBMIT ───
+function submitBook() {
+  const n = document.getElementById('fn').value.trim();
+  const p = document.getElementById('fp').value.trim();
+  const t = document.getElementById('fev').value;
+  if (!n || !p || !t) {
+    alert(LANG === 'mr'
+      ? 'कृपया नाव, फोन नंबर आणि कार्यक्रमाचा प्रकार भरा.'
+      : 'Please fill in your name, phone number, and programme type.');
+    return;
+  }
+  const msg = encodeURIComponent(
+    '*New Booking \u2014 Dinkar & Swamini*\n\n' +
+    'Name: ' + n + '\n' +
+    'Phone: ' + p + '\n' +
+    'Email: ' + (document.getElementById('fe').value || '\u2014') + '\n' +
+    'Programme: ' + t + '\n' +
+    'Date: ' + (document.getElementById('fd').value || 'TBD') + '\n' +
+    'Location: ' + (document.getElementById('fl').value || 'TBD') + '\n\n' +
+    'Message: ' + (document.getElementById('fm').value || '\u2014')
+  );
+  const num = localStorage.getItem('ds_phone') || '919922855154';
+  window.open('https://wa.me/' + num + '?text=' + msg, '_blank');
+}
+
+// ─── YOUTUBE ───
+function loadYT() {
+  const vid = localStorage.getItem('ds_youtube') || '';
+  if (!vid) {
+    alert(LANG === 'mr'
+      ? 'Admin \u2192 Settings \u092e\u0927\u094d\u092f\u0947 YouTube Video ID \u0938\u0947\u091f \u0915\u0930\u093e.'
+      : 'Please set your YouTube Video ID in Admin \u2192 Settings first.');
+    return;
+  }
+  const wrap = document.getElementById('ytph').parentElement;
+  const iframe = document.createElement('iframe');
+  iframe.src = 'https://www.youtube.com/embed/' + vid + '?autoplay=1';
+  iframe.allow = 'autoplay;encrypted-media';
+  iframe.style.cssText = 'width:100%;height:100%;border:0;display:block;position:absolute;inset:0';
+  wrap.innerHTML = '';
+  wrap.appendChild(iframe);
+}
+</script>
+</body>
+</html>
