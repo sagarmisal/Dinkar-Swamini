@@ -87,7 +87,7 @@ replay first-run setup.
 - [ ] Blob store created, set to **Private**, and connected to the project
 - [ ] Password chosen at `/admin.html`, and written down somewhere safe
 - [ ] All eleven photos uploaded, including the WhatsApp share picture
-- [ ] `og:url` and `og:image` in `index.html` point at the real production
-      domain (currently `https://dinkar-swamini.vercel.app`)
+- [ ] `og:url` and `og:image` in `index.html` still match the live domain
+      (`https://dinkarswamini.vercel.app`)
 - [ ] Share preview checked at <https://developers.facebook.com/tools/debug/>
 - [ ] Signed in to `/admin.html` on a phone and uploaded one photo end to end
