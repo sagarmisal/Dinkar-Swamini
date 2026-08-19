@@ -12,10 +12,19 @@ export default guarded('photo', async (req, res) => {
   const target = resolveSlot(req.query?.slot);
   if (!target) return fail(res, 404, 'Unknown photo.');
 
-  const obj = await getObject(target.file);
+  let obj = null;
+  try {
+    obj = await getObject(target.file);
+  } catch (err) {
+    // Storage unreachable — most often the Blob store has not been connected
+    // to the project yet. That is a setup state, not a visitor-facing error:
+    // answer as "no photo" so the public page degrades to its placeholders
+    // instead of throwing 500s at every image. Logged so it stays diagnosable.
+    console.error('[photo] storage unavailable:', err.message);
+  }
+
   if (!obj) {
-    // No photo uploaded for this slot yet. The page hides broken images, so a
-    // plain 404 is the right answer.
+    // The page hides broken images, so a plain 404 is the right answer.
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
     return fail(res, 404, 'No photo yet.');
   }
