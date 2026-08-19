@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dinkar and Swamini">
+  <rect width="64" height="64" fill="#080604"/>
+  <rect x="3" y="3" width="58" height="58" fill="none" stroke="#8a6828" stroke-width="1.5"/>
+  <text x="32" y="43" text-anchor="middle" fill="#d4a840"
+        font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600"
+        letter-spacing="1">DS</text>
+</svg>

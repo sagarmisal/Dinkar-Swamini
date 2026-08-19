@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
 <title>Admin — Dinkar & Swamini</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
 <style>
@@ -89,133 +90,139 @@ html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-fam
 .sb{font-size:.9rem;color:var(--text2);line-height:1.6}
 .sb a{color:var(--gold-d)}
 @media(max-width:640px){.sgrid{grid-template-columns:1fr}.amain{padding:2rem 1rem}.tabs{gap:0}}
+/* CROP PREVIEW */
+.crop{position:relative;width:100%;background:var(--bg3);overflow:hidden;touch-action:none}
+.crop img.cur{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.crop canvas{width:100%;height:100%;display:none;position:absolute;inset:0;cursor:grab}
+.crop canvas:active{cursor:grabbing}
+.crop .noimg{position:absolute;inset:0}
+.chint{position:absolute;left:0;right:0;bottom:0;display:none;padding:.35rem;text-align:center;background:rgba(8,6,4,.75);font-family:'Cinzel',serif;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.upbtn{display:block;width:calc(100% - 2.4rem);margin:0 1.2rem 1rem;font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;background:var(--gold);color:var(--bg);border:none;padding:.7rem;cursor:pointer;transition:background .3s}
+.upbtn:hover{background:var(--gold-l)}
+.upbtn[hidden]{display:none}
+.upbtn:disabled{background:var(--gold-d);cursor:default}
+
+/* LANGUAGE TOGGLE */
+.lang{display:flex;gap:.35rem;align-items:center}
+.lang button{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid var(--bs);color:var(--text3);padding:.3rem .7rem;cursor:pointer;transition:color .3s,border-color .3s}
+.lang button.on{color:var(--gold);border-color:var(--gold-d)}
+.anav-r{display:flex;gap:.8rem;align-items:center}
+/* SETUP SCREEN */
+.lbox .lnote{font-size:.85rem;color:var(--text2);line-height:1.6;margin-bottom:1.5rem;text-align:left}
+.lbox .lhint{font-size:.78rem;color:var(--text3);text-align:left;margin:-1rem 0 1.5rem}
+.lok{color:var(--grl);font-size:.88rem;margin-top:1rem;display:none}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="login">
+<!-- FIRST RUN -->
+<div id="setup" style="display:none">
   <div class="lbox">
-    <div class="ltitle cin">Admin Access</div>
-    <div class="lsub">Dinkar &amp; Swamini · Website Manager</div>
-    <label for="pw">Password</label>
-    <input type="password" id="pw" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/>
-    <button class="lbtn" onclick="doLogin()">Enter</button>
-    <div class="lerr" id="lerr">Incorrect password. Please try again.</div>
+    <div class="ltitle cin" data-en="Welcome" data-mr="स्वागत आहे">Welcome</div>
+    <div class="lsub" data-en="Dinkar &amp; Swamini · Website Manager" data-mr="दिनकर आणि स्वामिनी · वेबसाइट व्यवस्थापक">Dinkar &amp; Swamini · Website Manager</div>
+    <div class="lnote" data-en="This is the first time anyone has opened this page. Choose a password now — you will use it every time you come back to change photos or details."
+         data-mr="ही पेज पहिल्यांदाच उघडली आहे. आता पासवर्ड निवडा — फोटो किंवा माहिती बदलण्यासाठी दर वेळी हाच पासवर्ड लागेल.">This is the first time anyone has opened this page. Choose a password now — you will use it every time you come back to change photos or details.</div>
+    <label for="np1" data-en="Choose a password" data-mr="पासवर्ड निवडा">Choose a password</label>
+    <input type="password" id="np1" autocomplete="new-password"/>
+    <div class="lhint" data-en="At least 10 characters. Write it down somewhere safe." data-mr="किमान १० अक्षरे. सुरक्षित ठिकाणी लिहून ठेवा.">At least 10 characters. Write it down somewhere safe.</div>
+    <label for="np2" data-en="Type it again" data-mr="पुन्हा टाइप करा">Type it again</label>
+    <input type="password" id="np2" autocomplete="new-password" onkeydown="if(event.key==='Enter')doSetup()"/>
+    <button class="lbtn" id="setupbtn" onclick="doSetup()" data-en="Create Password" data-mr="पासवर्ड तयार करा">Create Password</button>
+    <div class="lerr" id="serr"></div>
   </div>
 </div>
 
-<!-- ADMIN PANEL -->
+<!-- LOGIN -->
+<div id="login" style="display:none">
+  <div class="lbox">
+    <div class="ltitle cin" data-en="Admin Access" data-mr="प्रवेश">Admin Access</div>
+    <div class="lsub" data-en="Dinkar &amp; Swamini · Website Manager" data-mr="दिनकर आणि स्वामिनी · वेबसाइट व्यवस्थापक">Dinkar &amp; Swamini · Website Manager</div>
+    <label for="pw" data-en="Password" data-mr="पासवर्ड">Password</label>
+    <input type="password" id="pw" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    <button class="lbtn" id="lbtn" onclick="doLogin()" data-en="Sign In" data-mr="साइन इन">Sign In</button>
+    <div class="lerr" id="lerr"></div>
+  </div>
+</div>
+
+<!-- PANEL -->
 <div id="panel">
   <div class="anav">
-    <div class="alogo">दिनकर &amp; स्वामिनी · Admin</div>
-    <button class="alout" onclick="doLogout()">Log Out</button>
+    <div class="alogo" data-en="Dinkar &amp; Swamini · Website Manager" data-mr="दिनकर आणि स्वामिनी · वेबसाइट व्यवस्थापक">Dinkar &amp; Swamini · Website Manager</div>
+    <div class="anav-r">
+      <div class="lang">
+        <button id="lang-en" class="on" onclick="setLang('en')">EN</button>
+        <button id="lang-mr" onclick="setLang('mr')">मराठी</button>
+      </div>
+      <button class="alout" onclick="doLogout()" data-en="Sign Out" data-mr="साइन आउट">Sign Out</button>
+    </div>
   </div>
   <div class="amain">
-    <div class="awl cin">Website Manager</div>
-    <div class="aws">Upload photos, update contact details, add your YouTube video. No coding needed.</div>
+    <div class="awl" data-en="Your Website" data-mr="तुमची वेबसाइट">Your Website</div>
+    <div class="aws" data-en="Change photos and details here. The website updates within about a minute." data-mr="इथे फोटो आणि माहिती बदला. वेबसाइट सुमारे एका मिनिटात अपडेट होते.">Change photos and details here. The website updates within about a minute.</div>
 
     <div class="tabs">
-      <button class="tab on" onclick="showTab('photos',this)">📸 Upload Photos</button>
-      <button class="tab"    onclick="showTab('settings',this)">⚙ Settings</button>
-      <button class="tab"    onclick="showTab('guide',this)">📖 GitHub Guide</button>
+      <button class="tab on" onclick="showTab('photos',this)"   data-en="Photos"   data-mr="फोटो">Photos</button>
+      <button class="tab"    onclick="showTab('settings',this)" data-en="Contact"  data-mr="संपर्क">Contact</button>
+      <button class="tab"    onclick="showTab('security',this)" data-en="Password" data-mr="पासवर्ड">Password</button>
     </div>
 
-    <!-- ── PHOTOS TAB ── -->
-    <div id="tp-photos" class="tp on">
-      <div class="ast">GitHub Connection</div>
-      <div class="cstat"><div class="cdot" id="cdot"></div><span id="ctext">Checking...</span></div>
-
-      <div class="ast">Upload Your Photos</div>
+    <!-- PHOTOS -->
+    <div class="tp on" id="tp-photos">
       <div class="info">
-        <strong>How it works:</strong> Click any slot below, pick a photo from your phone or computer, and it uploads directly to your website.<br/>
-        <strong>First time?</strong> Go to the <strong>Settings tab</strong> and enter your GitHub details once — then photo upload works from any device.
+        <span data-en="Each box below is shaped exactly like the space on the website. Drag the photo inside the box to choose which part shows. A new photo replaces the old one."
+              data-mr="खालील प्रत्येक चौकट वेबसाइटवरील जागेच्या आकाराची आहे. कोणता भाग दिसावा हे ठरवण्यासाठी फोटो चौकटीत ड्रॅग करा. नवीन फोटो जुना फोटो बदलतो.">Each box below is shaped exactly like the space on the website. Drag the photo inside the box to choose which part shows. A new photo replaces the old one.</span>
       </div>
       <div class="sgrid" id="sgrid"></div>
     </div>
 
-    <!-- ── SETTINGS TAB ── -->
-    <div id="tp-settings" class="tp">
-      <div class="ast">GitHub Connection (Required for Photo Upload)</div>
-      <div class="info">Enter these once. Your photos will upload directly without opening GitHub. Details are saved on this device only.</div>
+    <!-- SETTINGS -->
+    <div class="tp" id="tp-settings">
+      <div class="ast" data-en="Contact &amp; Video" data-mr="संपर्क आणि व्हिडिओ">Contact &amp; Video</div>
+      <div class="info" data-en="These appear on the public website. Changing the WhatsApp number changes it for every visitor, including the booking button."
+           data-mr="हे सार्वजनिक वेबसाइटवर दिसतात. WhatsApp नंबर बदलल्यास तो प्रत्येक अभ्यागतासाठी बदलतो, बुकिंग बटणासह.">These appear on the public website. Changing the WhatsApp number changes it for every visitor, including the booking button.</div>
       <div class="sform">
         <div class="sg">
-          <label>GitHub Username</label>
-          <input type="text" id="gh-u" placeholder="e.g. dinkar-swamini"/>
+          <label for="s-ph" data-en="WhatsApp Number" data-mr="WhatsApp नंबर">WhatsApp Number</label>
+          <input type="text" id="s-ph" placeholder="919922855154" inputmode="numeric"/>
+          <div class="sgh" data-en="Country code first, digits only. India is 91." data-mr="आधी देश कोड, फक्त अंक. भारतासाठी ९१.">Country code first, digits only. India is 91.</div>
         </div>
         <div class="sg">
-          <label>Repository Name</label>
-          <input type="text" id="gh-r" placeholder="e.g. swaradhya-website"/>
+          <label for="s-em" data-en="Email Address" data-mr="ईमेल पत्ता">Email Address</label>
+          <input type="text" id="s-em" placeholder="swaminis88@gmail.com" inputmode="email"/>
         </div>
         <div class="sg">
-          <label>GitHub Personal Access Token</label>
-          <input type="password" id="gh-t" placeholder="ghp_xxxxxxxxxxxxxxxx"/>
-          <div class="sgh">Create at: <a href="https://github.com/settings/tokens/new" target="_blank">github.com/settings/tokens/new</a> — tick the <strong>repo</strong> checkbox only. Copy and paste the token here.</div>
-        </div>
-        <button class="sbtn" onclick="saveGH()">Save &amp; Test Connection</button>
-        <span class="saved" id="gh-sv">✓ Connected!</span>
-      </div>
-
-      <div class="ast">Contact Details</div>
-      <div class="info">Update here and click Save. Your phone number and email will update automatically on the booking form and contact section of the website.</div>
-      <div class="ef">
-        <div class="eg">
-          <label>WhatsApp / Phone (country code + number, no + or spaces)</label>
-          <input type="text" id="s-ph" placeholder="919922855154"/>
-          <div class="egh">Dinkar Tayde: 919922855154 · Example format: country code + number, no spaces</div>
-        </div>
-        <div class="eg">
-          <label>Email Address</label>
-          <input type="text" id="s-em" placeholder="swaminis88@gmail.com"/>
-        </div>
-        <div class="eg">
-          <label>YouTube Video ID</label>
+          <label for="s-yt" data-en="YouTube Video ID" data-mr="YouTube व्हिडिओ ID">YouTube Video ID</label>
           <input type="text" id="s-yt" placeholder="dQw4w9WgXcQ"/>
-          <div class="egh">From your YouTube URL: youtube.com/watch?v=<strong>THIS_PART_HERE</strong></div>
+          <div class="sgh" data-en="The 11 characters after v= in the video link. Leave empty to hide the video player." data-mr="व्हिडिओ लिंकमधील v= नंतरची ११ अक्षरे. रिकामे ठेवल्यास व्हिडिओ प्लेअर लपतो.">The 11 characters after v= in the video link. Leave empty to hide the video player.</div>
         </div>
+        <button class="sbtn" id="setbtn" onclick="saveSettings()" data-en="Save" data-mr="जतन करा">Save</button>
+        <span class="saved" id="set-sv" data-en="✓ Saved" data-mr="✓ जतन झाले">✓ Saved</span>
+        <div class="sgh" id="set-err" style="color:#c03020;display:none"></div>
       </div>
-      <button class="sbtn" onclick="saveSettings()">Save Settings</button>
-      <span class="saved" id="set-sv">✓ Saved</span>
-
-      <div class="ast" style="margin-top:2rem">Admin Password</div>
-      <div class="info">To change the password: open <code>admin.html</code> on GitHub → find <code>const PW='swaradhya2025'</code> → change the value → commit changes.</div>
     </div>
 
-    <!-- ── GUIDE TAB ── -->
-    <div id="tp-guide" class="tp">
-      <div class="ast">How to Create a GitHub Personal Access Token (One Time)</div>
-      <div class="steps">
-        <div class="step"><div class="sn">1</div><div><div class="st">Go to github.com and log in</div><div class="sb">Open <a href="https://github.com" target="_blank">github.com</a> and sign in to your account.</div></div></div>
-        <div class="step"><div class="sn">2</div><div><div class="st">Open Settings → Developer settings → Personal access tokens</div><div class="sb">Click your profile picture (top right) → Settings → scroll down to "Developer settings" → "Personal access tokens" → "Tokens (classic)".</div></div></div>
-        <div class="step"><div class="sn">3</div><div><div class="st">Generate a new token</div><div class="sb">Click "Generate new token (classic)". Give it a name like "Website Admin". Set Expiration to "No expiration". Tick the box next to <strong>repo</strong>. Click "Generate token".</div></div></div>
-        <div class="step"><div class="sn">4</div><div><div class="st">Copy and paste into Settings tab</div><div class="sb">Copy the token (starts with ghp_). Go to the Settings tab here and paste it. <strong>Important:</strong> GitHub shows this token only once. If you lose it, generate a new one.</div></div></div>
-      </div>
-
-      <div class="ast" style="margin-top:2rem">How Photo Upload Works</div>
-      <div class="steps">
-        <div class="step"><div class="sn">1</div><div><div class="st">Click any photo slot in the Photos tab</div><div class="sb">A file picker opens. Choose your photo from your phone, computer, or WhatsApp downloads.</div></div></div>
-        <div class="step"><div class="sn">2</div><div><div class="st">The photo uploads automatically</div><div class="sb">You will see "Uploading..." with a progress bar. Then "✓ Uploaded". This usually takes 5–20 seconds depending on your internet.</div></div></div>
-        <div class="step"><div class="sn">3</div><div><div class="st">Your website updates in about 60 seconds</div><div class="sb">Vercel detects the new photo on GitHub and rebuilds your site automatically. Open your website after 60 seconds — your photo will be visible.</div></div></div>
-      </div>
-
-      <div class="ast" style="margin-top:2rem">Image Naming Reference</div>
-      <div class="info">
-        The table below shows each photo slot, its filename, and where it appears on the website.
-        You do not need to rename files manually if you use the upload slots above — the system handles that automatically.
-        If uploading directly to GitHub instead, use these exact filenames inside an <code>images/</code> folder.
-      </div>
-      <div style="overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse;font-size:.88rem">
-          <thead>
-            <tr style="background:var(--bg3);font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)">
-              <th style="padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bs)">#</th>
-              <th style="padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bs)">File Name</th>
-              <th style="padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bs)">Where Used</th>
-              <th style="padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--bs)">Best Photo Type</th>
-            </tr>
-          </thead>
-          <tbody id="imgTable"></tbody>
-        </table>
+    <!-- PASSWORD -->
+    <div class="tp" id="tp-security">
+      <div class="ast" data-en="Change Password" data-mr="पासवर्ड बदला">Change Password</div>
+      <div class="info" data-en="Changing your password signs you out everywhere else, on every other phone and computer."
+           data-mr="पासवर्ड बदलल्यास इतर सर्व फोन आणि संगणकांवरून साइन आउट होते.">Changing your password signs you out everywhere else, on every other phone and computer.</div>
+      <div class="sform">
+        <div class="sg">
+          <label for="p-cur" data-en="Current password" data-mr="सध्याचा पासवर्ड">Current password</label>
+          <input type="password" id="p-cur" autocomplete="current-password"/>
+        </div>
+        <div class="sg">
+          <label for="p-n1" data-en="New password" data-mr="नवीन पासवर्ड">New password</label>
+          <input type="password" id="p-n1" autocomplete="new-password"/>
+          <div class="sgh" data-en="At least 10 characters." data-mr="किमान १० अक्षरे.">At least 10 characters.</div>
+        </div>
+        <div class="sg">
+          <label for="p-n2" data-en="Type the new password again" data-mr="नवीन पासवर्ड पुन्हा टाइप करा">Type the new password again</label>
+          <input type="password" id="p-n2" autocomplete="new-password"/>
+        </div>
+        <button class="sbtn" id="pwbtn" onclick="changePassword()" data-en="Change Password" data-mr="पासवर्ड बदला">Change Password</button>
+        <span class="saved" id="pw-sv" data-en="✓ Changed" data-mr="✓ बदलले">✓ Changed</span>
+        <div class="sgh" id="pw-err" style="color:#c03020;display:none"></div>
       </div>
     </div>
 
@@ -223,166 +230,383 @@ html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-fam
 </div>
 
 <script>
-const PW = 'swaradhya2025'; // Change this after going live
-
-// ── IMAGE SLOTS ──
+// ── SLOTS ──
+// Mirrors the server's table in api/_lib.js. The server does not trust this
+// copy — it resolves every path from its own table.
 const SLOTS = [
-  {key:'s01', label:'Hero Background',        file:'images/01-hero-bg.jpg',         where:'Full-screen background behind the main title on the opening screen',       best:'Wide landscape — stage, concert hall, or atmospheric performance. Dark/moody lighting works best.', size:'1920×1080'},
-  {key:'s02', label:'Dinkar — Portrait',       file:'images/02-dinkar-portrait.jpg',  where:'Dinkar\'s profile card in the About section',                              best:'Dinkar performing, composing, or in a creative moment. Face clearly visible.', size:'800×600 or square'},
-  {key:'s03', label:'Swamini — Portrait',      file:'images/03-swamini-portrait.jpg', where:'Swamini\'s profile card in the About section',                             best:'Swamini singing, at the mic, or performing. Face clearly visible.', size:'800×600 or square'},
-  {key:'s04', label:'Together — Both',         file:'images/04-together.jpg',         where:'Below the two profile cards — the "Together" block',                       best:'Dinkar & Swamini together on stage, at an event, or at the studio.', size:'1200×500 landscape'},
-  {key:'s05', label:'World Record Moment',     file:'images/05-record-moment.jpg',    where:'NOT currently on the main site (saved for future use)',                    best:'Photo from the 401-hour record — performing or receiving the certificate.', size:'1200×600 landscape'},
-  {key:'s06', label:'Swaradhya Studio',        file:'images/06-studio.jpg',           where:'Faint background behind the Studio section',                               best:'Inside the studio — recording session, karaoke, or equipment. Even a dim photo works since it\'s used as a subtle background.', size:'1200×800'},
-  {key:'s07', label:'Gallery Photo 1 — Main',  file:'images/07-gallery-main.jpg',     where:'LARGEST gallery image — spans 2 rows on desktop',                         best:'Your single best live performance photo. This is the most prominent gallery image.', size:'600×560 portrait preferred'},
-  {key:'s08', label:'Gallery Photo 2',         file:'images/08-gallery-2.jpg',        where:'Gallery — second slot',                                                    best:'Stage moment, audience energy, or a key performance highlight.', size:'600×280 landscape'},
-  {key:'s09', label:'Gallery Photo 3',         file:'images/09-gallery-3.jpg',        where:'Gallery — third slot',                                                     best:'Studio session, karaoke event, or behind-the-scenes.', size:'600×280 landscape'},
-  {key:'s10', label:'Gallery Photo 4',         file:'images/10-gallery-4.jpg',        where:'Gallery — fourth slot',                                                    best:'Community event, social program, or charity concert.', size:'600×280 landscape'},
-  {key:'s11', label:'Gallery Photo 5',         file:'images/11-gallery-5.jpg',        where:'Gallery — fifth slot',                                                     best:'World record event, award ceremony, or large crowd photo.', size:'600×280 landscape'},
+  {key:'s01', w:1920, h:1080, anchor:'center',
+   en:'Hero Background', mr:'मुख्य पार्श्वभूमी',
+   den:'Wide, atmospheric — a stage, hall, or crowd. It appears very faintly behind the title, so choose for mood rather than detail.',
+   dmr:'रुंद, वातावरणनिर्मिती करणारा — रंगमंच, सभागृह किंवा गर्दी. शीर्षकामागे अगदी पुसट दिसतो, त्यामुळे तपशिलापेक्षा वातावरण पहा.'},
+  {key:'s02', w:1200, h:630, anchor:'top',
+   en:'Dinkar — Portrait', mr:'दिनकर — छायाचित्र',
+   den:'Performing or composing, face clearly lit. Drag so the face sits in the upper half.',
+   dmr:'सादरीकरण करताना किंवा रचना करताना, चेहरा स्पष्ट. चेहरा वरच्या अर्ध्या भागात येईल असे ड्रॅग करा.'},
+  {key:'s03', w:1200, h:630, anchor:'top',
+   en:'Swamini — Portrait', mr:'स्वामिनी — छायाचित्र',
+   den:'Singing or at the mic, face clearly lit. Drag so the face sits in the upper half.',
+   dmr:'गाताना किंवा माईकजवळ, चेहरा स्पष्ट. चेहरा वरच्या अर्ध्या भागात येईल असे ड्रॅग करा.'},
+  {key:'s04', w:2320, h:420, anchor:'center',
+   en:'Together — Both', mr:'एकत्र — दोघे',
+   den:'A wide photo with both of you side by side. This is a narrow strip, so a normal group photo will lose heads.',
+   dmr:'दोघे शेजारी असलेला रुंद फोटो. ही अरुंद पट्टी आहे, सामान्य ग्रुप फोटोमध्ये डोकी कापली जातील.'},
+  {key:'s06', w:1600, h:1000, anchor:'center',
+   en:'Swaradhya Studio', mr:'स्वराध्या स्टुडिओ',
+   den:'Anything from inside the studio. It appears very faintly, so a dim photo is fine.',
+   dmr:'स्टुडिओमधील कोणताही फोटो. अगदी पुसट दिसतो, त्यामुळे अंधुक फोटोही चालेल.'},
+  {key:'s07', w:730, h:1130, anchor:'center',
+   en:'Gallery — Main Photo', mr:'गॅलरी — मुख्य फोटो',
+   den:'Your single best live photo. This is the largest one in the gallery. Tall framing suits it.',
+   dmr:'तुमचा सर्वोत्तम कार्यक्रमाचा फोटो. गॅलरीतील सर्वात मोठा. उभा फोटो योग्य.'},
+  {key:'s08', w:730, h:560, anchor:'center',
+   en:'Gallery 2 — Stage Moment', mr:'गॅलरी २ — रंगमंचावरील क्षण',
+   den:'Stage energy, audience reaction, or a performance highlight.',
+   dmr:'रंगमंचावरील ऊर्जा, प्रेक्षकांचा प्रतिसाद किंवा कार्यक्रमातील खास क्षण.'},
+  {key:'s09', w:730, h:560, anchor:'center',
+   en:'Gallery 3 — Studio', mr:'गॅलरी ३ — स्टुडिओ',
+   den:'Recording session, karaoke event, or behind the scenes.',
+   dmr:'रेकॉर्डिंग सत्र, कराओके कार्यक्रम किंवा पडद्यामागील क्षण.'},
+  {key:'s10', w:730, h:560, anchor:'center',
+   en:'Gallery 4 — Community Event', mr:'गॅलरी ४ — सामुदायिक कार्यक्रम',
+   den:'A social programme, charity concert, or community gathering.',
+   dmr:'सामाजिक कार्यक्रम, मदतनिधी कार्यक्रम किंवा सामुदायिक मेळावा.'},
+  {key:'s11', w:730, h:560, anchor:'center',
+   en:'Gallery 5 — World Record', mr:'गॅलरी ५ — विश्वविक्रम',
+   den:'The 401-hour record, an award ceremony, or a large crowd.',
+   dmr:'४०१ तासांचा विक्रम, पुरस्कार सोहळा किंवा मोठी गर्दी.'},
+  {key:'sog', w:1200, h:630, anchor:'center',
+   en:'WhatsApp Share Picture', mr:'WhatsApp शेअर चित्र',
+   den:'The picture people see when the website link is shared on WhatsApp, before they open it.',
+   dmr:'WhatsApp वर लिंक शेअर केल्यावर उघडण्यापूर्वी लोकांना दिसणारे चित्र.'},
 ];
 
-// ── AUTH ──
-if(sessionStorage.getItem('adm')===PW) showPanel();
-function doLogin(){
-  const v=document.getElementById('pw').value;
-  if(v===PW){sessionStorage.setItem('adm',PW);showPanel()}
-  else{document.getElementById('lerr').style.display='block';document.getElementById('pw').value='';document.getElementById('pw').focus()}
+let LANG = 'en';
+const slotOf = k => SLOTS.find(s => s.key === k);
+const state = {};   // key -> {img, offX, offY}
+const t = (en, mr) => (LANG === 'mr' ? mr : en);
+
+// ── LANGUAGE ──
+function setLang(l){
+  LANG = l;
+  document.getElementById('lang-en').classList.toggle('on', l === 'en');
+  document.getElementById('lang-mr').classList.toggle('on', l === 'mr');
+  document.documentElement.lang = l === 'mr' ? 'mr' : 'en';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const v = l === 'mr' ? el.dataset.mr : el.dataset.en;
+    if (v) el.innerHTML = v;
+  });
+  try { localStorage.setItem('adm_lang', l); } catch(e){}
+  if (document.getElementById('sgrid').children.length) buildSlots();
 }
-function showPanel(){
-  document.getElementById('login').style.display='none';
-  document.getElementById('panel').style.display='block';
-  init();
+
+// ── BOOT ──
+async function boot(){
+  try { const l = localStorage.getItem('adm_lang'); if (l) setLang(l); } catch(e){}
+  let st = {};
+  try {
+    const r = await fetch('/api/session', {cache:'no-store'});
+    st = r.ok ? await r.json() : {};
+  } catch(e){}
+  show(!st.configured ? 'setup' : st.authenticated ? 'panel' : 'login');
 }
-function doLogout(){sessionStorage.removeItem('adm');location.reload()}
+function show(which){
+  for (const id of ['setup','login','panel']) {
+    document.getElementById(id).style.display =
+      id !== which ? 'none' : (id === 'panel' ? 'block' : 'flex');
+  }
+  if (which === 'panel') init();
+}
+
+// ── FIRST RUN ──
+async function doSetup(){
+  const btn = document.getElementById('setupbtn'), err = document.getElementById('serr');
+  const a = document.getElementById('np1').value, b = document.getElementById('np2').value;
+  err.style.display = 'none';
+  if (a.length < 10) return showErr(err, t('Please use at least 10 characters.', 'कृपया किमान १० अक्षरे वापरा.'));
+  if (a !== b)       return showErr(err, t('The two passwords do not match.', 'दोन्ही पासवर्ड जुळत नाहीत.'));
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/setup', {method:'POST', headers:{'Content-Type':'application/json'},
+                                         body: JSON.stringify({password:a})});
+    const d = await r.json().catch(()=>({}));
+    if (r.ok && d.ok) { location.reload(); return; }
+    showErr(err, d.error || t('Could not save the password.', 'पासवर्ड जतन करता आला नाही.'));
+  } catch(e){
+    showErr(err, t('Network error. Please try again.', 'नेटवर्क त्रुटी. पुन्हा प्रयत्न करा.'));
+  } finally { btn.disabled = false; }
+}
+
+// ── SIGN IN ──
+async function doLogin(){
+  const btn = document.getElementById('lbtn'), err = document.getElementById('lerr');
+  err.style.display = 'none'; btn.disabled = true;
+  try {
+    const r = await fetch('/api/login', {method:'POST', headers:{'Content-Type':'application/json'},
+                                         body: JSON.stringify({password: document.getElementById('pw').value})});
+    const d = await r.json().catch(()=>({}));
+    if (r.ok && d.ok) { document.getElementById('pw').value=''; show('panel'); return; }
+    showErr(err, d.error || t('Sign in failed.', 'साइन इन अयशस्वी.'));
+    document.getElementById('pw').value=''; document.getElementById('pw').focus();
+  } catch(e){
+    showErr(err, t('Network error. Please try again.', 'नेटवर्क त्रुटी. पुन्हा प्रयत्न करा.'));
+  } finally { btn.disabled = false; }
+}
+async function doLogout(){
+  try { await fetch('/api/logout', {method:'POST'}); } catch(e){}
+  location.reload();
+}
+function showErr(el, msg){ el.textContent = msg; el.style.display = 'block'; }
+function handleExpiry(status){
+  if (status !== 401) return false;
+  alert(t('Your session has expired. Please sign in again.', 'तुमचे सत्र संपले आहे. पुन्हा साइन इन करा.'));
+  location.reload();
+  return true;
+}
 
 // ── TABS ──
-function showTab(name,btn){
+function showTab(name, btn){
   document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
   document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
   document.getElementById('tp-'+name).classList.add('on');
   btn.classList.add('on');
 }
 
-// ── INIT ──
-function init(){buildSlots();buildTable();loadSettings();checkConn()}
+function init(){ buildSlots(); loadSettings(); }
 
-function checkConn(){
-  const u=localStorage.getItem('gh_u'),r=localStorage.getItem('gh_r'),t=localStorage.getItem('gh_t');
-  const dot=document.getElementById('cdot'),txt=document.getElementById('ctext');
-  if(u&&r&&t){dot.className='cdot ok';txt.textContent='Connected: '+u+'/'+r}
-  else{dot.className='cdot err';txt.textContent='Not connected — go to Settings tab to connect'}
-}
-
-// ── BUILD SLOTS ──
+// ── SLOT CARDS ──
 function buildSlots(){
-  document.getElementById('sgrid').innerHTML=SLOTS.map(s=>`
+  const cacheBust = Date.now();
+  document.getElementById('sgrid').innerHTML = SLOTS.map(s => `
     <div class="slot" id="slot-${s.key}">
-      <div class="sprev" id="prev-${s.key}"><div class="noimg">No photo yet</div></div>
+      <div class="crop" id="crop-${s.key}" style="aspect-ratio:${s.w}/${s.h}">
+        <div class="noimg">${t('No photo yet','अजून फोटो नाही')}</div>
+        <img class="cur" id="cur-${s.key}" alt="" src="/api/photo?slot=${s.key}&v=${cacheBust}"
+             onerror="this.style.display='none'"/>
+        <canvas id="cv-${s.key}"></canvas>
+        <div class="chint" id="hint-${s.key}">${t('Drag to reposition','हलवण्यासाठी ड्रॅग करा')}</div>
+      </div>
       <div class="shead">
-        <div class="sfn">${s.label}</div>
-        <div class="sdesc">${s.best}</div>
-        <div class="ssize">Recommended: ${s.size}</div>
+        <div class="sfn">${t(s.en, s.mr)}</div>
+        <div class="sdesc">${t(s.den, s.dmr)}</div>
       </div>
       <div class="dz" id="dz-${s.key}"
-        ondragover="evO(event,'${s.key}')"
-        ondragleave="evL('${s.key}')"
-        ondrop="evD(event,'${s.key}','${s.file}')">
-        <input type="file" accept="image/*" onchange="upload(event,'${s.key}','${s.file}')"/>
+           ondragover="evO(event,'${s.key}')" ondragleave="evL('${s.key}')" ondrop="evD(event,'${s.key}')">
+        <input type="file" accept="image/*" onchange="onPick(event,'${s.key}')"/>
         <span class="dz-ic">📷</span>
-        <div class="dz-t">Tap to choose · or drag photo here</div>
+        <div class="dz-t">${t('Tap to choose a photo','फोटो निवडण्यासाठी टॅप करा')}</div>
       </div>
+      <button class="upbtn" id="up-${s.key}" hidden onclick="uploadSlot('${s.key}')">${t('Use this photo','हा फोटो वापरा')}</button>
       <div class="prog"><div class="pf" id="pf-${s.key}"></div></div>
-      <div class="sstat" id="ss-${s.key}"><div class="sdot"></div><span>Ready to upload</span></div>
+      <div class="sstat" id="ss-${s.key}"><div class="sdot"></div><span>${t('Ready','तयार')}</span></div>
     </div>`).join('');
+  SLOTS.forEach(s => attachDrag(s.key));
 }
 
-// ── BUILD IMAGE TABLE ──
-function buildTable(){
-  document.getElementById('imgTable').innerHTML=SLOTS.map((s,i)=>`
-    <tr style="border-bottom:1px solid var(--bs)">
-      <td style="padding:.7rem 1rem;color:var(--text3)">${i+1}</td>
-      <td style="padding:.7rem 1rem;font-family:monospace;font-size:.82rem;color:var(--gold)">${s.file.replace('images/','')}</td>
-      <td style="padding:.7rem 1rem;color:var(--text2)">${s.where}</td>
-      <td style="padding:.7rem 1rem;color:var(--text3);font-style:italic">${s.size}</td>
-    </tr>`).join('');
+// ── FILE PICK ──
+function evO(e,k){ e.preventDefault(); document.getElementById('dz-'+k).classList.add('drag'); }
+function evL(k){ document.getElementById('dz-'+k).classList.remove('drag'); }
+function evD(e,k){ e.preventDefault(); evL(k); onFile(e.dataTransfer.files[0], k); }
+function onPick(e,k){ onFile(e.target.files[0], k); e.target.value=''; }
+
+function onFile(file, key){
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    return setStat(key,'error', t('That is not an image file.','ती इमेज फाइल नाही.'));
+  }
+  const s = slotOf(key);
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    state[key] = {img, offX:.5, offY: s.anchor === 'top' ? 0 : .5};
+    document.getElementById('cur-'+key).style.display='none';
+    document.getElementById('cv-'+key).style.display='block';
+    document.getElementById('hint-'+key).style.display='block';
+    document.getElementById('up-'+key).hidden = false;
+    drawPreview(key);
+    setStat(key,'', t('Drag to frame it, then use it','योग्य भाग दिसेपर्यंत ड्रॅग करा, मग वापरा'));
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    // Chrome and Android cannot decode iPhone HEIC files.
+    setStat(key,'error', t('Could not open that photo. If it came from an iPhone, save it as JPG first.',
+                           'तो फोटो उघडता आला नाही. iPhone मधून असल्यास आधी JPG म्हणून जतन करा.'));
+  };
+  img.src = url;
 }
 
-// ── DRAG/DROP ──
-function evO(e,k){e.preventDefault();document.getElementById('dz-'+k).classList.add('drag')}
-function evL(k){document.getElementById('dz-'+k).classList.remove('drag')}
-function evD(e,k,f){e.preventDefault();evL(k);const file=e.dataTransfer.files[0];if(file&&file.type.startsWith('image/'))uploadFile(file,k,f)}
-function upload(e,k,f){const file=e.target.files[0];if(file)uploadFile(file,k,f)}
-
-// ── GITHUB UPLOAD ──
-async function uploadFile(file,key,path){
-  const u=localStorage.getItem('gh_u'),r=localStorage.getItem('gh_r'),t=localStorage.getItem('gh_t');
-  if(!u||!r||!t){setStat(key,'error','⚠ Not connected — go to Settings first');return}
-  setStat(key,'uploading','Uploading...');setProg(key,20);
-  // show preview immediately
-  document.getElementById('prev-'+key).innerHTML='<img src="'+URL.createObjectURL(file)+'" alt="preview"/>';
-  // read as base64
-  const b64=await new Promise(res=>{const rd=new FileReader();rd.onload=()=>res(rd.result.split(',')[1]);rd.readAsDataURL(file)});
-  setProg(key,50);
-  // check if file already exists (need SHA to update)
-  let sha=null;
-  try{
-    const ck=await fetch(`https://api.github.com/repos/${u}/${r}/contents/${path}`,{headers:{'Authorization':'token '+t}});
-    if(ck.ok){const d=await ck.json();sha=d.sha}
-  }catch(e){}
-  setProg(key,70);
-  // upload
-  const body={message:`Upload photo: ${path}`,content:b64};
-  if(sha)body.sha=sha;
-  try{
-    const res=await fetch(`https://api.github.com/repos/${u}/${r}/contents/${path}`,{
-      method:'PUT',
-      headers:{'Authorization':'token '+t,'Content-Type':'application/json'},
-      body:JSON.stringify(body)
-    });
-    setProg(key,100);
-    if(res.ok){setStat(key,'done','✓ Uploaded — website updates in ~60 seconds')}
-    else{const err=await res.json();setStat(key,'error','Error: '+(err.message||'Upload failed. Check your token has repo access.'))}
-  }catch(e){setStat(key,'error','Upload failed — check your internet connection')}
-  setTimeout(()=>setProg(key,0),4000);
+// ── COVER-CROP MATH ──
+// Reproduces CSS object-fit:cover, with offX/offY (0–1) choosing which part of
+// an over-sized image survives the crop.
+function coverRect(iw, ih, tw, th, offX, offY){
+  const scale = Math.max(tw/iw, th/ih);
+  const dw = iw*scale, dh = ih*scale;
+  return {dw, dh, dx: -(dw-tw)*offX, dy: -(dh-th)*offY};
 }
-function setStat(k,type,msg){const el=document.getElementById('ss-'+k);el.className='sstat '+type;el.innerHTML='<div class="sdot"></div><span>'+msg+'</span>'}
-function setProg(k,p){const el=document.getElementById('pf-'+k);if(el)el.style.width=p+'%'}
-
-// ── SAVE GITHUB ──
-async function saveGH(){
-  const u=document.getElementById('gh-u').value.trim();
-  const r=document.getElementById('gh-r').value.trim();
-  const t=document.getElementById('gh-t').value.trim();
-  if(!u||!r||!t){alert('Please fill in all three fields.');return}
-  localStorage.setItem('gh_u',u);localStorage.setItem('gh_r',r);localStorage.setItem('gh_t',t);
-  try{
-    const res=await fetch(`https://api.github.com/repos/${u}/${r}`,{headers:{'Authorization':'token '+t}});
-    const sv=document.getElementById('gh-sv');
-    if(res.ok){sv.textContent='✓ Connected successfully!';sv.style.display='inline';setTimeout(()=>sv.style.display='none',4000);checkConn()}
-    else{alert('Connection failed. Check your GitHub username, repository name, and that the token has "repo" access.')}
-  }catch(e){alert('Network error. Please try again.')}
+function renderTo(canvas, key, tw, th){
+  const st = state[key];
+  if (!st) return;
+  canvas.width = tw; canvas.height = th;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#141020';
+  ctx.fillRect(0,0,tw,th);
+  const r = coverRect(st.img.naturalWidth, st.img.naturalHeight, tw, th, st.offX, st.offY);
+  ctx.drawImage(st.img, r.dx, r.dy, r.dw, r.dh);
+}
+function drawPreview(key){
+  const cv = document.getElementById('cv-'+key);
+  const box = document.getElementById('crop-'+key);
+  const s = slotOf(key);
+  const pw = Math.max(1, Math.round(box.clientWidth));
+  renderTo(cv, key, pw, Math.round(pw * s.h / s.w));
 }
 
-// ── SAVE & LOAD SETTINGS ──
-function saveSettings(){
-  const ph=document.getElementById('s-ph').value.trim();
-  const em=document.getElementById('s-em').value.trim();
-  const yt=document.getElementById('s-yt').value.trim();
-  if(ph)localStorage.setItem('ds_phone',ph);
-  if(em)localStorage.setItem('ds_email',em);
-  if(yt)localStorage.setItem('ds_youtube',yt);
-  const sv=document.getElementById('set-sv');
-  sv.style.display='inline';setTimeout(()=>sv.style.display='none',3000);
+// ── DRAG TO REPOSITION ──
+function attachDrag(key){
+  const cv = document.getElementById('cv-'+key);
+  let drag = null;
+  cv.addEventListener('pointerdown', e => {
+    if (!state[key]) return;
+    drag = {x:e.clientX, y:e.clientY, offX:state[key].offX, offY:state[key].offY};
+    cv.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drag || !state[key]) return;
+    const st = state[key];
+    const pw = cv.width, ph = cv.height;
+    const r = coverRect(st.img.naturalWidth, st.img.naturalHeight, pw, ph, st.offX, st.offY);
+    const overX = r.dw - pw, overY = r.dh - ph;
+    // A photo that exactly fills one axis has no slack there — leave it pinned.
+    if (overX > 0.5) st.offX = clamp(drag.offX - (e.clientX - drag.x)/overX);
+    if (overY > 0.5) st.offY = clamp(drag.offY - (e.clientY - drag.y)/overY);
+    drawPreview(key);
+  });
+  const end = e => { if (drag) { drag = null; try{ cv.releasePointerCapture(e.pointerId); }catch(_){} } };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
 }
-function loadSettings(){
-  const ph=localStorage.getItem('ds_phone'),em=localStorage.getItem('ds_email'),yt=localStorage.getItem('ds_youtube');
-  const u=localStorage.getItem('gh_u'),r=localStorage.getItem('gh_r'),t=localStorage.getItem('gh_t');
-  if(ph)document.getElementById('s-ph').value=ph;
-  if(em)document.getElementById('s-em').value=em;
-  if(yt)document.getElementById('s-yt').value=yt;
-  if(u)document.getElementById('gh-u').value=u;
-  if(r)document.getElementById('gh-r').value=r;
-  if(t)document.getElementById('gh-t').value='•'.repeat(20);
+const clamp = v => Math.min(1, Math.max(0, v));
+
+// ── UPLOAD ──
+async function uploadSlot(key){
+  const s = slotOf(key);
+  if (!state[key]) return;
+  const btn = document.getElementById('up-'+key);
+  btn.disabled = true;
+  setStat(key,'uploading', t('Preparing…','तयार करत आहे…')); setProg(key, 15);
+
+  const off = document.createElement('canvas');
+  renderTo(off, key, s.w, s.h);
+
+  // Step quality down until it comfortably fits the request body limit.
+  let blob = null;
+  for (const q of [0.85, 0.75, 0.6]) {
+    blob = await new Promise(r => off.toBlob(r, 'image/jpeg', q));
+    if (blob && blob.size <= 3_500_000) break;
+  }
+  if (!blob) {
+    setStat(key,'error', t('Could not prepare that photo.','तो फोटो तयार करता आला नाही.'));
+    btn.disabled = false; setProg(key,0); return;
+  }
+
+  setStat(key,'uploading', t('Uploading…','अपलोड करत आहे…')); setProg(key, 55);
+  const data = await blobToBase64(blob);
+
+  try {
+    const r = await fetch('/api/upload', {method:'POST', headers:{'Content-Type':'application/json'},
+                                          body: JSON.stringify({slot:key, data})});
+    setProg(key, 100);
+    if (handleExpiry(r.status)) return;
+    const d = await r.json().catch(()=>({}));
+    if (r.ok && d.ok) {
+      setStat(key,'done', t('✓ Saved — live in about a minute','✓ जतन झाले — सुमारे एका मिनिटात दिसेल'));
+      btn.hidden = true;
+    } else {
+      setStat(key,'error', d.error || t('Upload failed. Please try again.','अपलोड अयशस्वी. पुन्हा प्रयत्न करा.'));
+      btn.disabled = false;
+    }
+  } catch(e){
+    setStat(key,'error', t('Upload failed — check your connection.','अपलोड अयशस्वी — कनेक्शन तपासा.'));
+    btn.disabled = false;
+  }
+  setTimeout(()=>setProg(key,0), 4000);
 }
+
+function blobToBase64(blob){
+  return new Promise((resolve, reject) => {
+    const rd = new FileReader();
+    rd.onload = () => resolve(rd.result.split(',')[1]);
+    rd.onerror = reject;
+    rd.readAsDataURL(blob);
+  });
+}
+function setStat(k, type, msg){
+  const el = document.getElementById('ss-'+k);
+  el.className = 'sstat ' + type;
+  el.innerHTML = '<div class="sdot"></div><span></span>';
+  el.querySelector('span').textContent = msg;
+}
+function setProg(k, p){
+  const el = document.getElementById('pf-'+k);
+  if (el) el.style.width = p + '%';
+}
+
+// ── SETTINGS ──
+async function loadSettings(){
+  try {
+    const r = await fetch('/api/config', {cache:'no-store'});
+    if (!r.ok) return;
+    const c = await r.json();
+    if (c.phone)   document.getElementById('s-ph').value = c.phone;
+    if (c.email)   document.getElementById('s-em').value = c.email;
+    if (c.youtube) document.getElementById('s-yt').value = c.youtube;
+  } catch(e){}
+}
+async function saveSettings(){
+  const btn = document.getElementById('setbtn'), err = document.getElementById('set-err'), sv = document.getElementById('set-sv');
+  err.style.display='none'; btn.disabled=true;
+  try {
+    const r = await fetch('/api/config', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        phone:   document.getElementById('s-ph').value,
+        email:   document.getElementById('s-em').value,
+        youtube: document.getElementById('s-yt').value,
+      })});
+    if (handleExpiry(r.status)) return;
+    const d = await r.json().catch(()=>({}));
+    if (r.ok && d.ok) { sv.style.display='inline'; setTimeout(()=>sv.style.display='none', 4000); }
+    else showErr(err, d.error || t('Could not save.','जतन करता आले नाही.'));
+  } catch(e){
+    showErr(err, t('Network error. Please try again.','नेटवर्क त्रुटी. पुन्हा प्रयत्न करा.'));
+  } finally { btn.disabled=false; }
+}
+
+// ── PASSWORD ──
+async function changePassword(){
+  const btn = document.getElementById('pwbtn'), err = document.getElementById('pw-err'), sv = document.getElementById('pw-sv');
+  const cur = document.getElementById('p-cur').value;
+  const n1  = document.getElementById('p-n1').value;
+  const n2  = document.getElementById('p-n2').value;
+  err.style.display='none';
+  if (n1.length < 10) return showErr(err, t('The new password must be at least 10 characters.','नवीन पासवर्ड किमान १० अक्षरांचा हवा.'));
+  if (n1 !== n2)      return showErr(err, t('The two new passwords do not match.','दोन्ही नवीन पासवर्ड जुळत नाहीत.'));
+  btn.disabled=true;
+  try {
+    const r = await fetch('/api/password', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({currentPassword: cur, newPassword: n1})});
+    const d = await r.json().catch(()=>({}));
+    if (r.ok && d.ok) {
+      ['p-cur','p-n1','p-n2'].forEach(id => document.getElementById(id).value='');
+      sv.style.display='inline'; setTimeout(()=>sv.style.display='none', 5000);
+    } else showErr(err, d.error || t('Could not change the password.','पासवर्ड बदलता आला नाही.'));
+  } catch(e){
+    showErr(err, t('Network error. Please try again.','नेटवर्क त्रुटी. पुन्हा प्रयत्न करा.'));
+  } finally { btn.disabled=false; }
+}
+
+addEventListener('resize', () => { for (const k in state) drawPreview(k); });
+boot();
 </script>
 </body>
 </html>

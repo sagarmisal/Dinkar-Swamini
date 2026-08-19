@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Dinkar & Swamini — Music. Platform. Purpose.</title>
 <meta name="description" content="Dinkar & Swamini — 18 years of authentic Indian music. World Record holders. Swaradhya Studio, Amravati. Book live performances across Maharashtra."/>
+
+<!-- Share preview (WhatsApp, Facebook, X). og:image MUST be an absolute URL —
+     crawlers do not resolve relative paths. Update SITE_URL below to the real
+     production domain before announcing. -->
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Dinkar &amp; Swamini"/>
+<meta property="og:title" content="Dinkar &amp; Swamini — Music. Platform. Purpose."/>
+<meta property="og:description" content="18 years of authentic Indian music. World Record holders. Swaradhya Studio, Amravati. Book live performances across Maharashtra."/>
+<meta property="og:url" content="https://dinkar-swamini.vercel.app/"/>
+<meta property="og:image" content="https://dinkar-swamini.vercel.app/api/photo?slot=sog"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Dinkar &amp; Swamini — Music. Platform. Purpose."/>
+<meta name="twitter:description" content="18 years of authentic Indian music. World Record holders. Book live performances across Maharashtra."/>
+<meta name="twitter:image" content="https://dinkar-swamini.vercel.app/api/photo?slot=sog"/>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="theme-color" content="#080604"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
 <style>
@@ -53,7 +73,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 
 /* ── HERO ── */
 #hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden}
-.hbg{position:absolute;inset:0;background:url('images/01-hero-bg.jpg') center/cover no-repeat;opacity:.15;z-index:0}
+.hbg{position:absolute;inset:0;background:url('/api/photo?slot=s01') center/cover no-repeat;opacity:.15;z-index:0}
 #hero::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,rgba(8,6,4,.9) 72%)}
 .tnp{position:absolute;top:50%;transform:translateY(-50%);width:62px;opacity:.2;z-index:1;pointer-events:none}
 .tnp-l{left:2%}.tnp-r{right:2%;transform:translateY(-50%) scaleX(-1)}
@@ -137,7 +157,7 @@ nav.on{background:rgba(8,6,4,.96);border-bottom-color:var(--bs);backdrop-filter:
 
 /* ── SWARADHYA ── */
 #swaradhya{padding:8rem 2rem;background:var(--bg2);position:relative;overflow:hidden;text-align:center}
-.stbg{position:absolute;inset:0;background:url('images/06-studio.jpg') center/cover no-repeat;opacity:.08}
+.stbg{position:absolute;inset:0;background:url('/api/photo?slot=s06') center/cover no-repeat;opacity:.08}
 .bans{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:75%;opacity:.05;pointer-events:none}
 .stinn{position:relative;z-index:1;max-width:860px;margin:0 auto}
 .stg{font-family:'Tiro Devanagari Sanskrit',serif;font-size:clamp(3.5rem,9vw,7rem);color:var(--gold);line-height:1;text-shadow:0 0 80px rgba(212,168,64,.22);letter-spacing:.08em}
@@ -254,6 +274,9 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
   .bkcons{grid-template-columns:1fr}.bcon{border-right:none;border-bottom:1px solid var(--bs)}.bcon:last-child{border-bottom:none}
   .frow{grid-template-columns:1fr}.p-pillars{grid-template-columns:1fr}.pp{border-right:none;border-bottom:1px solid var(--bs)}.pp:last-child{border-bottom:none}
   .bkf{padding:2rem 1.4rem}.galgrid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gi:first-child{grid-row:span 1}
+  /* rows become auto here, and every child of .gi is absolutely positioned, so
+     without this the whole gallery collapses to zero height on phones */
+  .gi{aspect-ratio:4/3}
   .tnp{display:none}.prog-strip{flex-direction:column;text-align:center}
 }
 @media(max-width:640px){.prog-grid{grid-template-columns:1fr}.galgrid{grid-template-columns:1fr}.istats{grid-template-columns:1fr 1fr}}
@@ -402,7 +425,7 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
   <div class="idgrid">
     <div class="idc rev r1">
       <div class="cinst">♩ &nbsp; ♫ &nbsp; ♩</div>
-      <div class="idport"><img src="images/02-dinkar-portrait.jpg" alt="Dinkar" onerror="this.style.display='none'"/><div class="iph" style="position:absolute;inset:0;z-index:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg><div class="iph-f">02-dinkar-portrait.jpg</div></div></div>
+      <div class="idport"><img src="/api/photo?slot=s02" alt="Dinkar" onerror="this.style.display='none'"/><div class="iph" style="position:absolute;inset:0;z-index:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg><div class="iph-f">02-dinkar-portrait.jpg</div></div></div>
       <div class="idb">
         <div class="idrole" data-en="Lyricist · Composer · Performer · Photographer" data-mr="गीतकार · संगीतकार · कलाकार · छायाचित्रकार">Lyricist · Composer · Performer · Photographer</div>
         <h3 class="idname">Dinkar</h3>
@@ -413,7 +436,7 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
     </div>
     <div class="idc rev r2">
       <div class="cinst">♪ &nbsp; ♬ &nbsp; ♪</div>
-      <div class="idport"><img src="images/03-swamini-portrait.jpg" alt="Swamini" onerror="this.style.display='none'"/><div class="iph" style="position:absolute;inset:0;z-index:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg><div class="iph-f">03-swamini-portrait.jpg</div></div></div>
+      <div class="idport"><img src="/api/photo?slot=s03" alt="Swamini" onerror="this.style.display='none'"/><div class="iph" style="position:absolute;inset:0;z-index:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg><div class="iph-f">03-swamini-portrait.jpg</div></div></div>
       <div class="idb">
         <div class="idrole" data-en="Singer · Music Therapist · Radio Artist · Voice" data-mr="गायिका · संगीत थेरपिस्ट · रेडिओ कलाकार · आवाज">Singer · Music Therapist · Radio Artist · Voice</div>
         <h3 class="idname">Swamini</h3>
@@ -425,7 +448,7 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
   </div>
   <div class="tog rev" style="max-width:1160px;margin:4rem auto 0">
     <p data-en="Music brought them together <strong>fifteen years ago</strong>.<br/>It remains the reason they stay together — as partners in life, in purpose, and in every stage they build.<br/>Parents of two daughters. Architects of Swaradhya." data-mr="संगीताने त्यांना <strong>पंधरा वर्षांपूर्वी</strong> एकत्र आणले.<br/>आणि संगीतच त्यांना एकत्र ठेवते — जीवन, उद्देश आणि प्रत्येक व्यासपीठावर सोबत.<br/>दोन मुलींचे पालक. स्वराध्याचे निर्माते.">Music brought them together <strong>fifteen years ago</strong>.<br/>It remains the reason they stay together — as partners in life, in purpose, and in every stage they build.<br/>Parents of two daughters. Architects of Swaradhya.</p>
-    <div class="togimg"><img src="images/04-together.jpg" alt="Dinkar and Swamini" onerror="this.style.display='none'"/><div class="iph" style="position:absolute;inset:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity=".28"><rect x="3" y="8" width="18" height="13" rx="2"/><circle cx="12" cy="14" r="3"/></svg><div class="iph-f">04-together.jpg</div></div></div>
+    <div class="togimg"><img src="/api/photo?slot=s04" alt="Dinkar and Swamini" onerror="this.style.display='none'"/><div class="iph" style="position:absolute;inset:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity=".28"><rect x="3" y="8" width="18" height="13" rx="2"/><circle cx="12" cy="14" r="3"/></svg><div class="iph-f">04-together.jpg</div></div></div>
   </div>
 </section>
 
@@ -493,18 +516,18 @@ footer{padding:5rem 2rem 2.5rem;background:var(--bg1);border-top:1px solid var(-
 <section id="gallery">
   <div class="sec-lbl rev" data-en="Gallery" data-mr="गॅलरी">Gallery</div>
   <h2 class="sec-h rev r1" data-en="Moments from the Journey" data-mr="प्रवासातील क्षण">Moments from the Journey</h2>
-  <div class="ytw rev" style="max-width:860px;margin:0 auto 3.5rem">
+  <div class="ytw rev" style="max-width:860px;margin:0 auto 3.5rem;display:none">
     <div class="ytph" id="ytph">
       <div class="ytplay" onclick="loadYT()">&#9654;</div>
       <div class="ytlbl" data-en="Watch a Performance" data-mr="कार्यक्रम पहा">Watch a Performance</div>
     </div>
   </div>
   <div class="galgrid rev">
-    <div class="gi"><img src="images/07-gallery-main.jpg" alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">07-gallery-main.jpg</div></div><div class="gcap" data-en="Live Performance" data-mr="संगीत कार्यक्रम">Live Performance</div></div>
-    <div class="gi"><img src="images/08-gallery-2.jpg"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">08-gallery-2.jpg</div></div><div class="gcap" data-en="Stage Moment"     data-mr="रंगमंचावरील क्षण">Stage Moment</div></div>
-    <div class="gi"><img src="images/09-gallery-3.jpg"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">09-gallery-3.jpg</div></div><div class="gcap" data-en="Swaradhya Studio" data-mr="स्वराध्या स्टुडिओ">Swaradhya Studio</div></div>
-    <div class="gi"><img src="images/10-gallery-4.jpg"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">10-gallery-4.jpg</div></div><div class="gcap" data-en="Community Event"  data-mr="सामुदायिक कार्यक्रम">Community Event</div></div>
-    <div class="gi"><img src="images/11-gallery-5.jpg"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">11-gallery-5.jpg</div></div><div class="gcap" data-en="World Record"     data-mr="विश्वविक्रम">World Record</div></div>
+    <div class="gi"><img src="/api/photo?slot=s07" alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">07-gallery-main.jpg</div></div><div class="gcap" data-en="Live Performance" data-mr="संगीत कार्यक्रम">Live Performance</div></div>
+    <div class="gi"><img src="/api/photo?slot=s08"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">08-gallery-2.jpg</div></div><div class="gcap" data-en="Stage Moment"     data-mr="रंगमंचावरील क्षण">Stage Moment</div></div>
+    <div class="gi"><img src="/api/photo?slot=s09"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">09-gallery-3.jpg</div></div><div class="gcap" data-en="Swaradhya Studio" data-mr="स्वराध्या स्टुडिओ">Swaradhya Studio</div></div>
+    <div class="gi"><img src="/api/photo?slot=s10"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">10-gallery-4.jpg</div></div><div class="gcap" data-en="Community Event"  data-mr="सामुदायिक कार्यक्रम">Community Event</div></div>
+    <div class="gi"><img src="/api/photo?slot=s11"    alt="" onerror="this.style.display='none'"/><div class="iph"><div class="iph-f">11-gallery-5.jpg</div></div><div class="gcap" data-en="World Record"     data-mr="विश्वविक्रम">World Record</div></div>
   </div>
 </section>
 
@@ -609,9 +632,10 @@ function setLang(lang) {
 }
 
 // ─── INIT ───
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
   const saved = localStorage.getItem('ds_lang') || 'en';
   if (saved !== 'en') setLang(saved);
+  await loadConfig();
   applySettings();
   buildNotes();
 });
@@ -680,14 +704,38 @@ function filterProgs(cat, btn) {
   });
 }
 
-// ─── APPLY SAVED SETTINGS ───
+// ─── SITE CONFIG ───
+// Served by /api/config from the site's own storage, so a change made in the
+// admin panel reaches EVERY visitor. (It used to live in localStorage, which
+// only ever changed what the admin's own browser showed.)
+const CONFIG = { phone: '919922855154', email: 'swaminis88@gmail.com', youtube: '' };
+
+async function loadConfig() {
+  try {
+    const r = await fetch('/api/config', { cache: 'no-cache' });
+    if (!r.ok) return;                                  // not published yet — defaults stand
+    const c = await r.json();
+    if (typeof c.phone   === 'string' && c.phone) CONFIG.phone   = c.phone;
+    if (typeof c.email   === 'string' && c.email) CONFIG.email   = c.email;
+    if (typeof c.youtube === 'string')            CONFIG.youtube = c.youtube;
+  } catch (e) { /* offline or malformed — defaults stand */ }
+}
+
 function applySettings() {
-  const ph = localStorage.getItem('ds_phone') || '919922855154';
-  const em = localStorage.getItem('ds_email') || 'swaminis88@gmail.com';
   const ep = document.getElementById('contact-phone');
   const ee = document.getElementById('contact-email');
-  if (ep) { ep.textContent = '+' + ph; ep.href = 'tel:+' + ph; }
-  if (ee) { ee.textContent = em;       ee.href = 'mailto:' + em; }
+  if (ep) { ep.textContent = '+' + CONFIG.phone; ep.href = 'tel:+' + CONFIG.phone; }
+  if (ee) { ee.textContent = CONFIG.email;       ee.href = 'mailto:' + CONFIG.email; }
+  // Hide the player when no video is set, rather than showing a visitor an
+  // instruction to go and edit the admin panel.
+  const yt = document.querySelector('.ytw');
+  if (yt) {
+    yt.style.display = CONFIG.youtube ? 'block' : 'none';
+    // The scroll-reveal observer started watching this element while it was
+    // display:none, so reveal it directly rather than relying on the observer
+    // re-firing after the style change.
+    if (CONFIG.youtube) yt.classList.add('in');
+  }
 }
 
 // ─── BOOKING SUBMIT ───
@@ -711,19 +759,14 @@ function submitBook() {
     'Location: ' + (document.getElementById('fl').value || 'TBD') + '\n\n' +
     'Message: ' + (document.getElementById('fm').value || '\u2014')
   );
-  const num = localStorage.getItem('ds_phone') || '919922855154';
+  const num = CONFIG.phone;
   window.open('https://wa.me/' + num + '?text=' + msg, '_blank');
 }
 
 // ─── YOUTUBE ───
 function loadYT() {
-  const vid = localStorage.getItem('ds_youtube') || '';
-  if (!vid) {
-    alert(LANG === 'mr'
-      ? 'Admin \u2192 Settings \u092e\u0927\u094d\u092f\u0947 YouTube Video ID \u0938\u0947\u091f \u0915\u0930\u093e.'
-      : 'Please set your YouTube Video ID in Admin \u2192 Settings first.');
-    return;
-  }
+  const vid = CONFIG.youtube;
+  if (!vid) return;   // block is hidden in this case; nothing to tell the visitor
   const wrap = document.getElementById('ytph').parentElement;
   const iframe = document.createElement('iframe');
   iframe.src = 'https://www.youtube.com/embed/' + vid + '?autoplay=1';
